@@ -35,6 +35,23 @@ describe("2027 federal open enrollment", () => {
     expect(html).toContain('id="oe"');
   });
 
+  it("draws the deadline rail from the same three dates as the spine", () => {
+    const rail = html.match(/<ol class="rail"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    const stops = [...rail.matchAll(/<time datetime="([\d-]+)">([^<]+)<\/time>/g)].map(m => [m[1], m[2]]);
+    expect(stops).toEqual([
+      [oe.window.starts, rendered(oe.window.starts)],
+      [oe.januaryCoverageDeadline, rendered(oe.januaryCoverageDeadline)],
+      [oe.window.ends, rendered(oe.window.ends)],
+    ]);
+  });
+
+  it("marks the first rail stop after the verification date as the next deadline", () => {
+    const rail = html.match(/<ol class="rail"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    const next = [oe.window.starts, oe.januaryCoverageDeadline, oe.window.ends].find(date => date > oe.asOf);
+    const marked = [...rail.matchAll(/<li class="rail-next"><time datetime="([\d-]+)">/g)].map(m => m[1]);
+    expect(marked).toEqual([next]);
+  });
+
   it("carries the primary source link and the asOf verification stamp", () => {
     expect(html).toContain(`href="${oe.primarySource}"`);
     expect(html).toContain(`<time datetime="${oe.asOf}">${rendered(oe.asOf)}</time>`);

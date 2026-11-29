@@ -45,6 +45,13 @@ describe("2027 federal open enrollment", () => {
     ]);
   });
 
+  it("marks the first rail stop after the verification date as the next deadline", () => {
+    const rail = html.match(/<ol class="rail"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    const next = [oe.window.starts, oe.januaryCoverageDeadline, oe.window.ends].find(date => date > oe.asOf);
+    const marked = [...rail.matchAll(/<li class="rail-next"><time datetime="([\d-]+)">/g)].map(m => m[1]);
+    expect(marked).toEqual([next]);
+  });
+
   it("carries the primary source link and the asOf verification stamp", () => {
     expect(html).toContain(`href="${oe.primarySource}"`);
     expect(html).toContain(`<time datetime="${oe.asOf}">${rendered(oe.asOf)}</time>`);

@@ -61,6 +61,7 @@ import type {
  */
 const CHECKED_2026_07_27 = "2026-07-27";
 const CHECKED_2026_11_05 = "2026-11-05";
+const CHECKED_2026_11_28 = "2026-11-28";
 
 // ---------------------------------------------------------------------------
 // HHS poverty guidelines
@@ -134,7 +135,7 @@ const FPL_2026: PovertyGuidelines = {
     source: "HHS Poverty Guidelines (2026), 91 FR 1797-1798",
     url: "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
     published: "2026-01-15",
-    checked: CHECKED_2026_11_05,
+    checked: CHECKED_2026_11_28,
     status: "primary-verified",
     note:
       "Published 2026-01-15, effective 2026-01-13. Transcribed from the " +
@@ -198,7 +199,7 @@ const APT_2027: ApplicablePercentageTable = {
     source: "IRS Rev. Proc. 2026-26",
     url: "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
     published: "2026-07-21",
-    checked: CHECKED_2026_11_05,
+    checked: CHECKED_2026_11_28,
     status: "primary-verified",
     note:
       "Read from the primary PDF (Rev. Proc. 2026-26, 2026-07-21) on " +

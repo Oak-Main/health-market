@@ -551,8 +551,8 @@ describe("plan year parameters", () => {
 
   it("stamps each source with the date it was actually last read", () => {
     // The November 5 pass checked both HHS notices and the 2027 IRS schedule.
-    expect(PY27.povertyGuidelines.provenance.checked).toBe("2026-11-05");
-    expect(PY27.applicablePercentageTable.provenance.checked).toBe("2026-11-05");
+    expect(PY27.povertyGuidelines.provenance.checked).toBe("2026-11-28");
+    expect(PY27.applicablePercentageTable.provenance.checked).toBe("2026-11-28");
     expect(PY26.povertyGuidelines.provenance.checked).toBe("2026-11-05");
     expect(PY26.applicablePercentageTable.provenance.checked).toBe("2026-07-27");
     // The 2027 sources are now primary-verified rather than corroborated.

@@ -66,6 +66,18 @@ describe("2027 federal open enrollment", () => {
     expect(oe.datesSummary).toMatch(/pay your first premium/i);
   });
 
+  it("keeps the CMS-notified federal special enrollment guidance in both renderers", () => {
+    const { title, summary, source } = oe.federalSep;
+    expect(html).toContain(`<strong>${title}.</strong> ${summary} <a href="${source}">`);
+    const nextPage = read("app/page.tsx");
+    expect(nextPage).toContain("{enrollment.federalSep.title}");
+    expect(nextPage).toContain("{enrollment.federalSep.summary}");
+    expect(nextPage).toContain("href={enrollment.federalSep.source}");
+    expect(summary).toContain("December 16, 2026 through January 31, 2027");
+    expect(summary).toContain("only to eligible lawfully present noncitizens whom CMS notifies");
+    expect(source).toBe("https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2");
+  });
+
   it("uses the same public end date and appeal caveat in the estimate API", () => {
     const info = getPlanYear(2027).openEnrollment;
     expect(info.start).toBe(oe.window.starts);
@@ -152,6 +164,7 @@ describe("Accuracy register covers the rendered claims", () => {
       ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
       ["General range of 100% through 400%", oe.asOf, "https://www.govinfo.gov/"],
       [oe.description, oe.asOf, oe.primarySource],
+      [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source],
     ];
     for (const [claim, date, source] of records) {
       const matches = rows.filter(row => row.includes(claim));

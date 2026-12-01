@@ -9,6 +9,11 @@
   "asOf": "2026-11-28",
   "primarySource": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
   "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 28, 2026. A later ruling could change the dates.",
+  "federalSep": {
+    "title": "Special enrollment for certain CMS-notified consumers",
+    "summary": "The federal Marketplace has a special enrollment period from December 16, 2026 through January 31, 2027 for eligible lawfully present noncitizens whom CMS notifies. If you qualify for advance payments of the premium tax credit (APTC) and update your application December 16 through December 31, your APTC can start January 1. Qualifying January updates generally start APTC February 1. If you update in January, you can call the Marketplace Call Center at 1-800-318-2596 to request a January 1 APTC start.",
+    "source": "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2"
+  },
   "stateNote": "If your state runs its own enrollment website, its deadlines may differ. Check your state Marketplace.",
   "subsidyStatus": {
     "asOf": "2026-11-28",

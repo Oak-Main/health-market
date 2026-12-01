@@ -67,12 +67,14 @@ describe("2027 federal open enrollment", () => {
   });
 
   it("keeps the CMS-notified federal special enrollment guidance in both renderers", () => {
-    const { title, summary, source } = oe.federalSep;
+    const { title, summary, source, asOf } = oe.federalSep;
+    expect(html).toContain(`Notice checked <time datetime="${asOf}">${rendered(asOf)}</time>`);
     expect(html).toContain(`<strong>${title}.</strong> ${summary} <a href="${source}">`);
     const nextPage = read("app/page.tsx");
     expect(nextPage).toContain("{enrollment.federalSep.title}");
     expect(nextPage).toContain("{enrollment.federalSep.summary}");
     expect(nextPage).toContain("href={enrollment.federalSep.source}");
+    expect(nextPage).toContain("<time dateTime={enrollment.federalSep.asOf}>{checkedDate(enrollment.federalSep.asOf)}</time>");
     expect(summary).toContain("December 16, 2026 through January 31, 2027");
     expect(summary).toContain("only to eligible lawfully present noncitizens whom CMS notifies");
     expect(summary).toContain("automatic re-enrollment did not include advance payments of the premium tax credit");

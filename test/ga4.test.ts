@@ -1,51 +1,211 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { createContext, runInContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
-// GA4 has to execute under the CSP that public/_headers serves. An inline
-// gtag('config') bootstrap is refused (script-src has no 'unsafe-inline'), and
-// GA4 then records nothing without any visible error, so pin the wiring here.
-const ID = "G-J0DNS1H8NK";
-const read = (p: string): string => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
-const html = read("index.html");
-const cspLine = read("_headers")
-  .split("\n")
-  .find((l) => /^\s*Content-Security-Policy:/.test(l));
-const csp = (cspLine ?? "").replace(/^\s*Content-Security-Policy:\s*/, "");
-const directive = (name: string): string[] =>
-  (csp.split(";").map((d) => d.trim().split(/\s+/)).find((d) => d[0] === name) ?? []).slice(1);
+const id = "G-J0DNS1H8NK";
+const disabled = "ga-disable-" + id;
+const key = "subsidydropoff:analytics-consent:v1";
+const now = Date.UTC(2026, 11, 3);
+const lifetime = 180 * 24 * 60 * 60 * 1000;
+const read = (path: string) => readFileSync(new URL("../public/" + path, import.meta.url));
+const source = read("ga4.js");
+const assetPath = (name: string) => "/" + name + "?v=" + createHash("sha256").update(read(name)).digest("hex").slice(0, 16);
+const preference = (analytics: string, updatedAt = now, version = 1) => JSON.stringify({ version, analytics, updatedAt });
 
-describe("GA4 under the served CSP", () => {
-  it("loads gtag.js exactly once, with the per-site ID", () => {
-    expect(html.match(/googletagmanager\.com\/gtag\/js\?id=[^"]+/g)).toEqual([
-      `googletagmanager.com/gtag/js?id=${ID}`,
+describe("consent asset under the served CSP", () => {
+  it.each(["index.html", "privacy.html", "terms.html", "contact.html"])("%s uses the current local assets", (file) => {
+    const html = read(file).toString();
+    expect(html.match(/<script\b[^>]*\/ga4\.js[^>]*>/g)).toEqual([
+      '<script src="' + assetPath("ga4.js") + '" defer>',
     ]);
+    expect(html).toContain('<link rel="stylesheet" href="' + assetPath("styles.css") + '">');
+    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)|\son[a-z]+=["']|\sstyle=["']/i);
+    expect(html).not.toMatch(/googletagmanager\.com|static\.cloudflareinsights\.com/);
   });
 
-  it("bootstraps from the same-origin file, not an inline script", () => {
-    expect(html).toContain('<script src="/ga4.js"></script>');
-    expect(html).not.toMatch(/gtag\(/);
-    expect(read("ga4.js")).toContain(`gtag("config", "${ID}")`);
+  it("admits only the existing script and measurement origins", () => {
+    const csp = read("_headers").toString().match(/^\s*Content-Security-Policy: (.+)$/m)?.[1];
+    expect(csp?.split(";").map((part) => part.trim())).toEqual(expect.arrayContaining([
+      "script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+      "style-src 'self'",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com",
+    ]));
+  });
+});
+
+class Element extends EventTarget {
+  attributes = new Map<string, string>();
+  hidden = true;
+  src = "";
+  hasAttribute = (name: string) => this.attributes.has(name);
+  setAttribute = (name: string, value: string) => this.attributes.set(name, value);
+  contains = () => false;
+  focus() {}
+  click = () => this.dispatchEvent(new Event("click"));
+}
+
+function controller(initial?: string, storage = { readFails: false, writeFails: false }) {
+  const elements = {
+    "analytics-consent": new Element(),
+    "analytics-consent-title": new Element(),
+    "cookie-settings": new Element(),
+    "accept-analytics": new Element(),
+    "reject-analytics": new Element(),
+  };
+  const loaders: Element[] = [];
+  const cookieWrites: string[] = [];
+  const window = Object.assign(new EventTarget(), { dataLayer: [] as IArguments[], [disabled]: false });
+  let stored = initial ?? null;
+  let time = now;
+  const localStorage = {
+    getItem(name: string) {
+      expect(name).toBe(key);
+      if (storage.readFails) throw Error("storage blocked");
+      return stored;
+    },
+    setItem(name: string, value: string) {
+      expect(name).toBe(key);
+      if (storage.writeFails) throw Error("storage blocked");
+      stored = value;
+    },
+    removeItem(name: string) {
+      expect(name).toBe(key);
+      stored = null;
+    },
+  };
+  const document = Object.assign(new EventTarget(), {
+    hidden: false,
+    getElementById: (element: keyof typeof elements) => elements[element],
+    createElement: () => new Element(),
+    head: { append: (loader: Element) => loaders.push(loader) },
+  });
+  Object.defineProperty(document, "cookie", {
+    get: () => "_ga=legacy; _ga_J0DNS1H8NK=legacy; unrelated=keep",
+    set: (cookie: string) => cookieWrites.push(cookie),
+  });
+  const context = createContext({
+    Date: class extends Date { static now() { return time; } },
+    window, document, localStorage,
+    location: { hostname: "preview.subsidydropoff.com", pathname: "/privacy" },
+  });
+  const run = () => runInContext(source.toString(), context);
+  run();
+  return {
+    run,
+    loaders,
+    cookieWrites,
+    accept: elements["accept-analytics"].click,
+    reject: elements["reject-analytics"].click,
+    visible: () => !elements["analytics-consent"].hidden,
+    disabled: () => window[disabled],
+    commands: () => window.dataLayer.map((args) => Array.from(args)),
+    stored: () => stored,
+    complete: () => loaders[0].dispatchEvent(new Event("load")),
+    setStorage(value: string | null, eventValue = value, eventKey: string | null = key) {
+      stored = value;
+      window.dispatchEvent(Object.assign(new Event("storage"), { key: eventKey, newValue: eventValue, storageArea: localStorage }));
+    },
+    foreground(at: number) {
+      time = at;
+      document.dispatchEvent(new Event("visibilitychange"));
+    },
+  };
+}
+
+describe("consent controller behavior", () => {
+  it.each([
+    undefined, "{", "null", "{}", "[]", preference("yes"), preference("granted", now + 1),
+    preference("granted", now - lifetime), preference("granted", now, 0),
+    JSON.stringify({ version: 1, analytics: "granted", updatedAt: String(now) }),
+    JSON.stringify({ version: 1, analytics: "granted", updatedAt: now, extra: true }),
+  ])("treats %s as unknown and removes only GA cookies", (value) => {
+    const app = controller(value);
+    expect(app.visible()).toBe(true);
+    expect(app.disabled()).toBe(true);
+    expect(app.loaders).toHaveLength(0);
+    expect(app.commands()).toEqual([["consent", "default", {
+      analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    }]]);
+    expect(app.cookieWrites).toEqual(expect.arrayContaining([
+      "_ga=; Max-Age=0; Path=/",
+      "_ga_J0DNS1H8NK=; Max-Age=0; Path=/; Domain=subsidydropoff.com",
+      "_ga=; Max-Age=0; Path=/privacy",
+    ]));
+    expect(app.cookieWrites.every((cookie) => /^_ga(?:_[^=]+)?=/.test(cookie))).toBe(true);
   });
 
-  it("admits GA4 and the Cloudflare beacon in script-src and connect-src, and nothing blanket", () => {
-    const script = directive("script-src");
-    expect(script).toEqual(
-      expect.arrayContaining(["'self'", "https://www.googletagmanager.com", "https://static.cloudflareinsights.com"]),
-    );
-    expect(script).not.toContain("'unsafe-inline'");
-    expect(script).not.toContain("'unsafe-eval'");
-    expect(directive("connect-src")).toEqual(
-      expect.arrayContaining([
-        "'self'",
-        "https://*.google-analytics.com",
-        "https://*.analytics.google.com",
-        "https://*.googletagmanager.com",
-        "https://cloudflareinsights.com",
-      ]),
-    );
-    for (const d of ["script-src", "connect-src"]) {
-      expect(directive(d).some((s) => s === "*" || s === "https:")).toBe(false);
-    }
+  it("keeps a persisted rejection disabled on the next document", () => {
+    const app = controller();
+    app.reject();
+    const next = controller(app.stored() ?? undefined);
+    expect(next.visible()).toBe(false);
+    expect(next.loaders).toHaveLength(0);
+    expect(next.disabled()).toBe(true);
+  });
+
+  it("initializes once after load, including across repeated execution and withdrawal/re-acceptance", () => {
+    const app = controller();
+    app.accept();
+    app.accept();
+    app.run();
+    expect(app.loaders.map((loader) => loader.src)).toEqual(["https://www.googletagmanager.com/gtag/js?id=" + id]);
+    expect(app.disabled()).toBe(true);
+    expect(app.commands()).toHaveLength(1);
+    app.complete();
+    expect(app.commands().map(([type, arg]) => [type, type === "js" ? "<date>" : arg])).toEqual([
+      ["consent", "default"], ["consent", "update"], ["js", "<date>"], ["config", id],
+    ]);
+    expect(app.disabled()).toBe(false);
+    app.reject();
+    expect(app.disabled()).toBe(true);
+    expect(app.commands().at(-1)).toEqual(["consent", "update", { analytics_storage: "denied" }]);
+    app.accept();
+    expect(app.disabled()).toBe(false);
+    expect(app.loaders).toHaveLength(1);
+    expect(app.commands().filter(([type]) => type === "js" || type === "config")).toHaveLength(2);
+  });
+
+  it("does not initialize when rejection lands while the tag is loading", () => {
+    const app = controller();
+    app.accept();
+    app.reject();
+    app.complete();
+    expect(app.commands()).toHaveLength(1);
+    expect(app.disabled()).toBe(true);
+  });
+
+  it("re-reads storage over delayed events, handles clear/removal, and expires in the foreground", () => {
+    const granted = preference("granted");
+    const app = controller(granted);
+    app.complete();
+    app.setStorage(preference("denied"), granted);
+    expect(app.disabled()).toBe(true);
+    app.setStorage(granted);
+    expect(app.disabled()).toBe(false);
+    app.setStorage(null, null, null);
+    expect(app.visible()).toBe(true);
+    expect(app.disabled()).toBe(true);
+    app.setStorage(granted);
+    app.foreground(now + lifetime);
+    expect(app.disabled()).toBe(true);
+    expect(app.visible()).toBe(true);
+  });
+
+  it.each([
+    { readFails: true, writeFails: false },
+    { readFails: false, writeFails: true },
+  ])("handles storage failure %j with a document-only choice", (storage) => {
+    const app = controller(undefined, storage);
+    expect(app.loaders).toHaveLength(0);
+    app.accept();
+    app.complete();
+    expect(app.disabled()).toBe(false);
+    expect(app.stored()).toBeNull();
+    expect(controller(app.stored() ?? undefined).visible()).toBe(true);
+    app.reject();
+    expect(app.disabled()).toBe(true);
+    expect(app.stored()).toBeNull();
   });
 });

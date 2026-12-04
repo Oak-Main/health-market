@@ -4,12 +4,27 @@ import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { releaseYears } from './etl.mjs';
 
-const origin = 'https://subsidydropoff.com';
+const canonicalOrigin = 'https://subsidydropoff.com';
+// The same checks can be run against a Pages preview or local Pages runtime.
+const origin = new URL(process.argv[2] ?? canonicalOrigin).origin;
 const local = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
+const asset = name => readFileSync(new URL('../public/' + name, import.meta.url));
+function versioned(name) {
+  const bytes = asset(name);
+  return { bytes, path: '/' + name + '?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 16) };
+}
 const enrollment = local('public/oe-window.json');
 const cases = local('src/etl/py2027/marketplace-cases.json');
-const script = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
-const scriptPath = '/app.js?v=' + createHash('sha256').update(script).digest('hex').slice(0, 16);
+const app = versioned('app.js');
+const consent = versioned('ga4.js');
+const stylesheet = versioned('styles.css');
+const csp = asset('_headers').toString().match(/^\s*Content-Security-Policy:[ \t]*(.+)$/m)[1];
+const pages = [
+  ['/', 'Subsidy Dropoff — find the income where your ACA subsidy disappears', 'Find the dollar that costs you everything.'],
+  ['/privacy', 'Privacy Policy — Subsidy Dropoff', 'Privacy Policy'],
+  ['/terms', 'Terms of Use — Subsidy Dropoff', 'Terms of Use'],
+  ['/contact', 'Contact — Subsidy Dropoff', 'Contact'],
+];
 const deadline = Date.now() + 240_000;
 async function get(path, options, status = 200) {
   const remaining = deadline - Date.now();
@@ -24,12 +39,45 @@ async function post(path, input, status = 200) {
 function quote(planYear, zip, countyFips, ages = [40], status = 200) {
   return post('/api/estimate', { planYear, zip, countyFips, ages, income: 46000, householdSize: ages.length }, status);
 }
+async function verifyPages() {
+  for (const { bytes, path } of [app, consent, stylesheet]) {
+    assert.deepEqual(Buffer.from(await (await get(path)).arrayBuffer()), bytes, `Published asset bytes differ: ${path}`);
+  }
+  for (const [path, title, heading] of pages) {
+    const res = await get(path, { redirect: 'manual' });
+    assert.equal(res.headers.get('content-security-policy'), csp, `Published CSP differs: ${path}`);
+    const html = await res.text();
+    assert.ok(html.includes(`<title>${title}</title>`) && html.includes(`<h1>${heading}</h1>`), `Wrong document: ${path}`);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonicalOrigin + path}">`), `Wrong canonical: ${path}`);
+    assert.ok(html.includes(`<script src="${consent.path}" defer></script>`), `Wrong consent controller: ${path}`);
+    assert.ok(html.includes(`<link rel="stylesheet" href="${stylesheet.path}">`), `Wrong stylesheet: ${path}`);
+    assert.doesNotMatch(html, /<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\//i);
+    assert.ok((html.match(/static\.cloudflareinsights\.com\/beacon/g) ?? []).length <= 1, `Duplicate Cloudflare beacon: ${path}`);
+    const footer = html.match(/<nav class="footer-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    for (const link of ['/privacy', '/terms', '/contact']) assert.ok(footer?.includes(`href="${link}"`), `Missing ${link} link: ${path}`);
+    assert.ok(footer?.includes('id="cookie-settings"'), `Missing Cookie settings: ${path}`);
+    if (path === '/') {
+      assert.ok(html.includes(enrollment.ruleStatus));
+      assert.ok(html.includes(`<script src="${app.path}" type="module">`), 'Published homepage references a previous calculator script');
+    } else {
+      assert.doesNotMatch(html, /<form\b|\/app\.js/);
+    }
+  }
+  const sitemap = await (await get('/sitemap.xml')).text();
+  for (const [path] of pages) assert.ok(sitemap.includes(`<loc>${canonicalOrigin + path}</loc>`), `Missing sitemap URL: ${path}`);
+  const missing = await get('/__publication-check-missing', { redirect: 'manual' }, 404);
+  assert.match(await missing.text(), /<h1>Page not found<\/h1>/);
+  for (const alias of ['/calculator', '/cliff']) {
+    const res = await get(alias, { redirect: 'manual' }, 301);
+    assert.equal(new URL(res.headers.get('location'), origin).pathname, '/plan');
+  }
+  const plan = await get('/plan', { redirect: 'manual' });
+  assert.ok((await plan.text()).includes(`<script src="${app.path}" type="module">`));
+}
+
 async function verify() {
+  await verifyPages();
   assert.deepEqual(await (await get('/oe-window.json')).json(), enrollment);
-  const html = await (await get('/')).text();
-  assert.ok(html.includes(enrollment.ruleStatus));
-  assert.ok(html.includes(`<script src="${scriptPath}" type="module">`), 'Published homepage references a previous calculator script');
-  assert.equal(await (await get(scriptPath)).text(), script, 'Published versioned calculator script differs from the verified release');
   for (const year of releaseYears) {
     const path = `data/${year}`;
     const manifest = local(`public/${path}/index.json`);
@@ -75,4 +123,4 @@ for (let attempt = 1; ; attempt++) {
     await delay(Math.min(10_000, remaining));
   }
 }
-console.log(`Verified the 2026 and 2027 releases and ${cases.length} Marketplace comparisons on ${origin}`);
+console.log(`Verified consent assets, policy routes and CSP, the 2026 and 2027 releases, and ${cases.length} Marketplace comparisons on ${origin}`);

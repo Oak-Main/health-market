@@ -46,7 +46,11 @@ class Element extends EventTarget {
   click = () => this.dispatchEvent(new Event("click"));
 }
 
-function controller(initial?: string, storage = { readFails: false, writeFails: false }) {
+function controller(
+  initial?: string,
+  storage = { readFails: false, writeFails: false },
+  hostname = "preview.subsidydropoff.com",
+) {
   const elements = {
     "analytics-consent": new Element(),
     "analytics-consent-title": new Element(),
@@ -88,7 +92,7 @@ function controller(initial?: string, storage = { readFails: false, writeFails: 
   const context = createContext({
     Date: class extends Date { static now() { return time; } },
     window, document, localStorage,
-    location: { hostname: "preview.subsidydropoff.com", pathname: "/privacy" },
+    location: { hostname, pathname: "/privacy" },
   });
   const run = () => runInContext(source.toString(), context);
   run();
@@ -134,6 +138,18 @@ describe("consent controller behavior", () => {
       "_ga=; Max-Age=0; Path=/privacy",
     ]));
     expect(app.cookieWrites.every((cookie) => /^_ga(?:_[^=]+)?=/.test(cookie))).toBe(true);
+  });
+
+  it("withdraws project-scoped Pages cookies without clearing unrelated domains", () => {
+    const preview = "1234abcd.subsidy-dropoff.pages.dev";
+    const app = controller(preference("granted"), undefined, preview);
+    app.complete();
+    expect(app.cookieWrites).toHaveLength(0);
+    app.reject();
+    expect(app.cookieWrites).toContain("_ga=; Max-Age=0; Path=/; Domain=subsidy-dropoff.pages.dev");
+    expect(app.cookieWrites).not.toContain("_ga=; Max-Age=0; Path=/; Domain=pages.dev");
+    expect(controller(undefined, undefined, "other-project.pages.dev").cookieWrites)
+      .not.toContain("_ga=; Max-Age=0; Path=/; Domain=subsidy-dropoff.pages.dev");
   });
 
   it("keeps a persisted rejection disabled on the next document", () => {

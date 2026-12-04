@@ -55,7 +55,9 @@
     paths.add(path);
     const hostname = location.hostname;
     const domains = new Set(["", "; Domain=" + hostname]);
-    if (hostname.endsWith(".subsidydropoff.com")) domains.add("; Domain=subsidydropoff.com");
+    for (const site of ["subsidydropoff.com", "subsidy-dropoff.pages.dev"]) {
+      if (hostname.endsWith("." + site)) domains.add("; Domain=" + site);
+    }
     for (const cookie of document.cookie.split(";")) {
       const name = cookie.split("=", 1)[0].trim();
       if (name !== "_ga" && !name.startsWith("_ga_")) continue;

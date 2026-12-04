@@ -1,32 +1,32 @@
 {
   "planYear": 2027,
   "ratePublished": "2026-10-28",
-  "verifiedAt": "2026-11-25",
+  "verifiedAt": "2026-12-03",
   "sourceFile": "CMS PY2027 Rate, Plan Attributes, Benefits, Service Area, QHP Landscape and Marketplace geography",
   "files": {
     "attrs": {
       "url": "https://download.cms.gov/marketplace-puf/2027/plan-attributes-puf.zip",
-      "sha256": "da725e0c17b04ee5571645e37700ac207cc72adb21a707f792fef5cb6c2c577e"
+      "sha256": "25bee7b3122ebf9fb49c3b4eee6fbbf65e9c099785c4e019477ab71b363bdcd9"
     },
     "service": {
       "url": "https://download.cms.gov/marketplace-puf/2027/service-area-puf.zip",
-      "sha256": "3554e42698cda11b6366dfef0ddd0caee750452799a4be55f647bd22b4ce6c64"
+      "sha256": "c192a6df3c6d4993e09061e761c890b08811f357981c53db9fdb6d4d43b5ca6a"
     },
     "rate": {
       "url": "https://download.cms.gov/marketplace-puf/2027/rate-puf.zip",
-      "sha256": "6cafc8a8d2b8429fd5bc300bada96a076bc4acb640cf3dd1e4676da62cbad1b0"
+      "sha256": "2d42866b5ceda3e2fe3bcbe731c70567744bc12f7ba49f9febb3058494eddf4d"
     },
     "benefits": {
       "url": "https://download.cms.gov/marketplace-puf/2027/benefits-and-cost-sharing-puf.zip",
-      "sha256": "e4efb4a2c009fa9ad27cf0b2aaecdb9f61c394204b9c2fe1e47fd573d9207d5f"
+      "sha256": "dbbf8a6c64e44cd6604e1f6dc23e04a0baf6f9fae8186540d73e1463db9d734c"
     },
     "landscape": {
       "url": "https://data.healthcare.gov/datafile/py2027/individual_market_medical.zip",
-      "sha256": "f36cc067222efd694f54ea206946da95429edc1dfc786078777dc4e975caba6b"
+      "sha256": "89c59c5f166ae82eb35cb1fcfb0cd3c6468ee7b3a267435f409d35c644daa38e"
     },
     "dental": {
       "url": "https://data.healthcare.gov/datafile/py2027/individual_market_dental.zip",
-      "sha256": "d6c7a3cc70f798cdfeef28faa4a9daac5dd55d8a0d0bab606dcf1c44129d1207"
+      "sha256": "484702bd40104f6bd82c63c77d41923c156523cb5e86082c0cf9d110aa1bc6bf"
     }
   },
   "geography": {
@@ -40,7 +40,7 @@
       "url": "https://marketplace.api.healthcare.gov/api/v1/data/rate-areas?year=2027",
       "publicUrl": "https://marketplace-int.api.healthcare.gov/api/v1/data/rate-areas?year=2027",
       "canonicalSha256": "81639dda49b1c8d63f2c8c33b8e4d26b8c1f0baa06ddef9abdf746fd163ceb65",
-      "observedFileSha256": "d80ab55b8e00eb9b73667db965f61b1af2e9cdd8056068baacfad90a229f30ee"
+      "observedFileSha256": "2565a2c8db69e44423420deab6fd558323b4a89129b6a104715c071f067768a2"
     }
   },
   "minimumCounties": 1900,

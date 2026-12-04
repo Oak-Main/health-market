@@ -14,11 +14,8 @@
 <meta property="og:url" content="https://subsidydropoff.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 11h13v13h6v5H2z' fill='%230e7c7b'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<!-- GA4 aggregate traffic. The bootstrap is the same-origin /ga4.js because the
-     CSP in public/_headers forbids inline script. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J0DNS1H8NK"></script>
-<script src="/ga4.js"></script>
+<link rel="stylesheet" href="/styles.css?v=7d03b1ced40ad599">
+<script src="/ga4.js?v=8dba5169436a03cb" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -36,7 +33,16 @@
   </nav>
 </header>
 
-<main>
+<section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+  <p id="analytics-consent-title" tabindex="-1"><strong>Analytics cookies</strong></p>
+  <p>With your permission, Google Analytics uses cookies to count visits. You can change your choice in Cookie settings.</p>
+  <div class="analytics-consent-actions">
+    <button type="button" class="choice" id="accept-analytics">Accept analytics</button>
+    <button type="button" class="choice" id="reject-analytics">Reject analytics</button>
+  </div>
+</section>
+
+<main tabindex="-1">
   <section class="hero">
   <div class="hero-copy">
   <h1>Find the dollar that costs you everything.</h1>
@@ -153,17 +159,23 @@
     state's Marketplace.
   </p>
   <p>
-    No account, no email, no analytics on your inputs. Your income figure is used to
-    compute a number and then discarded. We do measure aggregate traffic &mdash; pages
-    viewed, approximate location and device &mdash; with Google Analytics 4, which sets
-    cookies (<code>_ga</code>, <code>_ga_*</code>); see
-    <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>,
-    or opt out with <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's
-    browser add-on</a>. Cloudflare Web Analytics also counts visits in aggregate, without
-    cookies.
+    No account or email is required to use the calculator. The calculator sends inputs to this site to
+    compute your estimate. Your income figure is used to compute a number and then discarded.
+    If you accept analytics, Google Analytics 4 uses cookies (<code>_ga</code>, <code>_ga_*</code>) to measure
+    visits, pages viewed, approximate location and device. You can refuse or withdraw in Cookie settings.
+    See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> or
+    <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's browser add-on</a>.
+    Separately, Cloudflare Web Analytics measures aggregate visits and performance without cookies.
+    Cloudflare also hosts and protects this site.
   </p>
   </div>
   <p id="prov"></p>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Use</a>
+    <a href="/contact">Contact</a>
+    <button type="button" id="cookie-settings" aria-controls="analytics-consent">Cookie settings</button>
+  </nav>
   <div class="brand foot-brand">
     <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M2 11h13v13h6v5H2z" fill="var(--teal)"/>

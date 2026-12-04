@@ -6,12 +6,18 @@
   },
   "januaryCoverageDeadline": "2026-12-15",
   "operator": "HealthCare.gov (federal enrollment platform)",
-  "asOf": "2026-11-05",
+  "asOf": "2026-11-28",
   "primarySource": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-  "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 5, 2026. A later ruling could change the dates.",
+  "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 28, 2026. A later ruling could change the dates.",
+  "federalSep": {
+    "title": "Special enrollment for certain CMS-notified consumers",
+    "asOf": "2026-12-01",
+    "summary": "The federal Marketplace offers this special enrollment period from December 16, 2026 through January 31, 2027 only to eligible lawfully present noncitizens whom CMS notifies. The notice is for people whose automatic re-enrollment did not include advance payments of the premium tax credit (APTC) under the new 2027 rules and who did not update their Marketplace application by December 15, 2026. When the Marketplace confirms APTC eligibility, an application update from December 16 through December 31 can start APTC on January 1. If the Marketplace confirms APTC eligibility after a January update, APTC generally starts February 1. Those consumers can call the Marketplace Call Center at 1-800-318-2596 to request moving their APTC start date back to January 1.",
+    "source": "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2"
+  },
   "stateNote": "If your state runs its own enrollment website, its deadlines may differ. Check your state Marketplace.",
   "subsidyStatus": {
-    "asOf": "2026-11-04",
+    "asOf": "2026-11-28",
     "enhancedCreditsLapsedOn": "2025-12-31",
     "extensionEnacted": false,
     "maxFplPercent": 400,
@@ -41,7 +47,7 @@
     "districtRulingDate": "2026-06-12",
     "appealDocket": "26-1938",
     "argumentDate": "2026-10-30",
-    "appealStatus": "No decision listed in the Fourth Circuit’s public opinions as of 2026-11-05."
+    "appealStatus": "No decision listed in the Fourth Circuit’s public opinions as of 2026-11-28."
   },
   "stateSource": "https://www.healthcare.gov/marketplace-in-your-state/",
   "sources": {

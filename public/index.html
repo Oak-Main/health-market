@@ -13,25 +13,38 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://subsidydropoff.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 11h13v13h6v5H2z' fill='%230e7c7b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/styles.css">
-<!-- GA4 aggregate traffic. The bootstrap is the same-origin /ga4.js because the
-     CSP in public/_headers forbids inline script. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J0DNS1H8NK"></script>
-<script src="/ga4.js"></script>
+<link rel="preload" href="/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=7d03b1ced40ad599">
+<script src="/ga4.js?v=8dba5169436a03cb" defer></script>
 </head>
 <body>
 <div class="wrap">
 
-<header>
+<header class="site-head">
   <div class="brand">
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M2 11h13v13h6v5H2z" fill="var(--teal)"/>
     </svg>
     <span>Subsidy Dropoff</span>
   </div>
+  <nav class="site-nav">
+    <a href="#estimate">Estimate</a>
+    <a href="#oe">Open Enrollment dates</a>
+  </nav>
 </header>
 
-<main>
+<section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+  <p id="analytics-consent-title" tabindex="-1"><strong>Analytics cookies</strong></p>
+  <p>With your permission, Google Analytics uses cookies to count visits. You can change your choice in Cookie settings.</p>
+  <div class="analytics-consent-actions">
+    <button type="button" class="choice" id="accept-analytics">Accept analytics</button>
+    <button type="button" class="choice" id="reject-analytics">Reject analytics</button>
+  </div>
+</section>
+
+<main tabindex="-1">
+  <section class="hero">
+  <div class="hero-copy">
   <h1>Find the dollar that costs you everything.</h1>
   <p class="lede">
     The enhanced premium tax credits lapsed on 31&nbsp;December&nbsp;2025. Earning
@@ -43,26 +56,48 @@
     This tool finds your exact number, tells you how much headroom you have left, and
     shows the arithmetic behind it.
   </p>
+  <a class="btn" href="#estimate">Find my dropoff point</a>
   <p class="status-note">
     Rule status as of November 2026: the enhanced credits lapsed 31&nbsp;December&nbsp;2025
     and Congress has not enacted an extension, so the 400% FPL cap applies to the 2026
     and 2027 estimates below.
   </p>
+  </div>
+  <figure class="cliff" aria-hidden="true">
+    <svg viewBox="0 0 480 320" focusable="false">
+      <rect class="cliff-area" x="16" y="112" width="284" height="176"/>
+      <line class="cliff-base" x1="16" y1="288" x2="464" y2="288"/>
+      <line class="cliff-mark" x1="300" y1="46" x2="300" y2="300"/>
+      <text class="cliff-label" x="300" y="32" text-anchor="middle">400% FPL</text>
+      <path class="cliff-plateau" d="M16 112 H300"/>
+      <path class="cliff-drop" d="M300 112 V288"/>
+      <text class="cliff-note" x="320" y="164">one dollar</text>
+      <path class="cliff-arrow" d="M372 180 H312 M312 180 l9 -6 M312 180 l9 6"/>
+    </svg>
+  </figure>
+  </section>
 
   <section id="oe" class="oe-panel">
     <h2>2027 coverage &mdash; Open Enrollment dates</h2>
+    <ol class="rail" aria-hidden="true">
+      <li><time datetime="2026-11-01">November 1, 2026</time></li>
+      <li class="rail-next"><time datetime="2026-12-15">December 15, 2026</time></li>
+      <li><time datetime="2027-01-15">January 15, 2027</time></li>
+    </ol>
     <p class="oe-line">For 2027 coverage on HealthCare.gov, open enrollment runs from November 1, 2026 through January 15, 2027. Choose a plan by December 15, 2026 for January 1 coverage. Later selections through January 15 start February 1. Pay your first premium on time for coverage to begin.</p>
-    <p class="oe-note">On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 5, 2026. A later ruling could change the dates.</p>
+    <p class="oe-note">On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 28, 2026. A later ruling could change the dates.</p>
+    <p class="oe-note"><strong>Special enrollment for certain CMS-notified consumers.</strong> The federal Marketplace offers this special enrollment period from December 16, 2026 through January 31, 2027 only to eligible lawfully present noncitizens whom CMS notifies. The notice is for people whose automatic re-enrollment did not include advance payments of the premium tax credit (APTC) under the new 2027 rules and who did not update their Marketplace application by December 15, 2026. When the Marketplace confirms APTC eligibility, an application update from December 16 through December 31 can start APTC on January 1. If the Marketplace confirms APTC eligibility after a January update, APTC generally starts February 1. Those consumers can call the Marketplace Call Center at 1-800-318-2596 to request moving their APTC start date back to January 1. <a href="https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2">CMS special enrollment notice</a>. Notice checked <time datetime="2026-12-01">December 1, 2026</time>.</p>
     <p class="oe-note">If your state runs its own enrollment website, its deadlines may differ. Check your state Marketplace. <a href="https://www.healthcare.gov/marketplace-in-your-state/">Find your Marketplace</a>.</p>
-    <p class="oe-note">Checked <time datetime="2026-11-05">November 5, 2026</time>.
+    <p class="oe-note">Checked <time datetime="2026-11-28">November 28, 2026</time>.
       <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/">HealthCare.gov deadlines</a> ·
       <a href="https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf">Court order</a> ·
       <a href="https://www.ca4.uscourts.gov/oral-argument/oral-argument-audio-files">Fourth Circuit argument</a>.
     </p>
   </section>
 
+  <section id="estimate" class="estimate">
   <h2>Estimate</h2>
-  <form id="f" novalidate>
+  <form id="f" class="worksheet" novalidate>
     <div class="field">
       <label for="zip">ZIP code</label>
       <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"
@@ -110,9 +145,11 @@
   </form>
 
   <div id="out" aria-live="polite"></div>
+  </section>
 </main>
 
 <footer>
+  <div class="disclosure">
   <p id="disclaimer">
     This website is not the Health Insurance Marketplace website and is not affiliated
     with the U.S. government. It provides estimates only and may not display all
@@ -122,16 +159,29 @@
     state's Marketplace.
   </p>
   <p>
-    No account, no email, no analytics on your inputs. Your income figure is used to
-    compute a number and then discarded. We do measure aggregate traffic &mdash; pages
-    viewed, approximate location and device &mdash; with Google Analytics 4, which sets
-    cookies (<code>_ga</code>, <code>_ga_*</code>); see
-    <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>,
-    or opt out with <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's
-    browser add-on</a>. Cloudflare Web Analytics also counts visits in aggregate, without
-    cookies.
+    No account or email is required to use the calculator. The calculator sends inputs to this site to
+    compute your estimate. Your income figure is used to compute a number and then discarded.
+    If you accept analytics, Google Analytics 4 uses cookies (<code>_ga</code>, <code>_ga_*</code>) to measure
+    visits, pages viewed, approximate location and device. You can refuse or withdraw in Cookie settings.
+    See <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> or
+    <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google's browser add-on</a>.
+    Separately, Cloudflare Web Analytics measures aggregate visits and performance without cookies.
+    Cloudflare also hosts and protects this site.
   </p>
+  </div>
   <p id="prov"></p>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Use</a>
+    <a href="/contact">Contact</a>
+    <button type="button" id="cookie-settings" aria-controls="analytics-consent">Cookie settings</button>
+  </nav>
+  <div class="brand foot-brand">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 11h13v13h6v5H2z" fill="var(--teal)"/>
+    </svg>
+    <span>Subsidy Dropoff</span>
+  </div>
 </footer>
 
 </div>

@@ -35,6 +35,23 @@ describe("2027 federal open enrollment", () => {
     expect(html).toContain('id="oe"');
   });
 
+  it("draws the deadline rail from the same three dates as the spine", () => {
+    const rail = html.match(/<ol class="rail"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    const stops = [...rail.matchAll(/<time datetime="([\d-]+)">([^<]+)<\/time>/g)].map(m => [m[1], m[2]]);
+    expect(stops).toEqual([
+      [oe.window.starts, rendered(oe.window.starts)],
+      [oe.januaryCoverageDeadline, rendered(oe.januaryCoverageDeadline)],
+      [oe.window.ends, rendered(oe.window.ends)],
+    ]);
+  });
+
+  it("marks the first rail stop after the verification date as the next deadline", () => {
+    const rail = html.match(/<ol class="rail"[^>]*>(.*?)<\/ol>/)?.[1] ?? "";
+    const next = [oe.window.starts, oe.januaryCoverageDeadline, oe.window.ends].find(date => date > oe.asOf);
+    const marked = [...rail.matchAll(/<li class="rail-next"><time datetime="([\d-]+)">/g)].map(m => m[1]);
+    expect(marked).toEqual([next]);
+  });
+
   it("carries the primary source link and the asOf verification stamp", () => {
     expect(html).toContain(`href="${oe.primarySource}"`);
     expect(html).toContain(`<time datetime="${oe.asOf}">${rendered(oe.asOf)}</time>`);
@@ -47,6 +64,25 @@ describe("2027 federal open enrollment", () => {
     }
     expect(html).toContain(`href="${oe.stateSource}"`);
     expect(oe.datesSummary).toMatch(/pay your first premium/i);
+  });
+
+  it("keeps the CMS-notified federal special enrollment guidance in both renderers", () => {
+    const { title, summary, source, asOf } = oe.federalSep;
+    expect(html).toContain(`Notice checked <time datetime="${asOf}">${rendered(asOf)}</time>`);
+    expect(html).toContain(`<strong>${title}.</strong> ${summary} <a href="${source}">`);
+    const nextPage = read("app/page.tsx");
+    expect(nextPage).toContain("{enrollment.federalSep.title}");
+    expect(nextPage).toContain("{enrollment.federalSep.summary}");
+    expect(nextPage).toContain("href={enrollment.federalSep.source}");
+    expect(nextPage).toContain("<time dateTime={enrollment.federalSep.asOf}>{checkedDate(enrollment.federalSep.asOf)}</time>");
+    expect(summary).toContain("December 16, 2026 through January 31, 2027");
+    expect(summary).toContain("only to eligible lawfully present noncitizens whom CMS notifies");
+    expect(summary).toContain("automatic re-enrollment did not include advance payments of the premium tax credit");
+    expect(summary).toContain("did not update their Marketplace application by December 15, 2026");
+    expect(summary).toContain("December 16 through December 31 can start APTC on January 1");
+    expect(summary).toContain("after a January update, APTC generally starts February 1");
+    expect(summary).toContain("call the Marketplace Call Center at 1-800-318-2596 to request moving their APTC start date back to January 1");
+    expect(source).toBe("https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2");
   });
 
   it("uses the same public end date and appeal caveat in the estimate API", () => {
@@ -135,6 +171,7 @@ describe("Accuracy register covers the rendered claims", () => {
       ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
       ["General range of 100% through 400%", oe.asOf, "https://www.govinfo.gov/"],
       [oe.description, oe.asOf, oe.primarySource],
+      [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source],
     ];
     for (const [claim, date, source] of records) {
       const matches = rows.filter(row => row.includes(claim));

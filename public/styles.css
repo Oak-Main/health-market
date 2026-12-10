@@ -552,3 +552,14 @@ footer p { max-width:110ch; }
   .landscape > div { max-width:100%; }
   .analytics-consent:not([hidden]) { gap:.3rem; }
 }
+
+@media (max-width:580px) {
+  .analytics-consent-actions { width:100%; max-width:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .analytics-consent-actions .choice { padding:.4rem .25rem; font-size:.87rem; }
+  .articles a, footer a { overflow-wrap:anywhere; }
+}
+
+@media (max-width:360px) {
+  .site-nav { display:grid; grid-template-columns:1fr 1fr; gap:.2rem .6rem; }
+  .site-nav .start { position:static; margin:0; justify-content:center; }
+}

@@ -58,10 +58,15 @@ async function verifyPages() {
     const footer = html.match(/<nav class="footer-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     for (const link of ['/privacy', '/terms', '/contact']) assert.ok(footer?.includes(`href="${link}"`), `Missing ${link} link: ${path}`);
     assert.ok(footer?.includes('id="cookie-settings"'), `Missing Cookie settings: ${path}`);
-    if (path === '/open-enrollment') assert.ok(html.includes(enrollment.ruleStatus));
-    if (path === '/contact') assert.ok(html.includes(versioned('contact.js').path));
+    if (path === '/' || path === '/open-enrollment') {
+      for (const text of [enrollment.datesSummary, enrollment.ruleStatus, enrollment.stateNote, enrollment.federalSep.summary]) {
+        assert.ok(html.includes(text), `Published enrollment guidance differs: ${path}`);
+      }
+    }
+    if (path === '/contact') {
+      assert.ok(html.includes(`<script src="${versioned('contact.js').path}" defer></script>`), 'Wrong contact draft controller');
+    }
     if (path === '/') {
-      assert.ok(html.includes(enrollment.ruleStatus));
       assert.ok(html.includes(`<script src="${app.path}" type="module">`), 'Published homepage references a previous calculator script');
     } else {
       assert.doesNotMatch(html, /<form\b|\/app\.js/);

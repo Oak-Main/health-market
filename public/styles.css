@@ -559,7 +559,7 @@ footer p { max-width:110ch; }
   .articles a, footer a { overflow-wrap:anywhere; }
 }
 
-@media (max-width:360px) {
+@media (max-width:389px) {
   .site-nav { display:grid; grid-template-columns:1fr 1fr; gap:.2rem .6rem; }
   .site-nav .start { position:static; margin:0; justify-content:center; }
 }

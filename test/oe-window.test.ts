@@ -28,6 +28,12 @@ const renderedMonth = (iso: string): string => {
 };
 
 describe("2027 federal open enrollment", () => {
+  it("keeps the standalone enrollment guide in sync with the calculator", () => {
+    const panel = (page: string) => flat(page).match(/<section id="oe"[^>]*>.*?<\/section>/)?.[0];
+    expect(panel(html)).toBeTruthy();
+    expect(panel(read("public/open-enrollment.html"))).toEqual(panel(html));
+  });
+
   it("renders the JSON window and January-coverage deadline in the page", () => {
     expect(html).toContain(rendered(oe.window.starts));
     expect(html).toContain(rendered(oe.window.ends));

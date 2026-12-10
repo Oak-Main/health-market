@@ -34,6 +34,7 @@ describe("legal pages are real static pages", () => {
         expect(html).toMatch(/<link rel="stylesheet" href="\/styles\.css\?v=[a-f0-9]{16}">/);
         expect(html.match(/<script\b[^>]*>/g)).toEqual([
           expect.stringMatching(/^<script src="\/ga4\.js\?v=[a-f0-9]{16}" defer>$/),
+          ...(route === "contact" ? [expect.stringMatching(/^<script src="\/contact\.js\?v=[a-f0-9]{16}" defer>$/)] : []),
         ]);
       });
 

@@ -539,14 +539,16 @@ footer p { max-width:110ch; }
   body { font-size:16px; }
   .site-nav { margin:0; gap:.05rem .4rem; width:100%; }
   .site-nav a { padding:0 .15rem; font-size:.85rem; }
-  .site-nav .start { padding:0 .5rem; margin-left:auto; }
+  body > .wrap > .site-head { position:relative; }
+  .site-nav .start { position:absolute; top:.65rem; right:0; padding:0 .65rem; min-height:2.25rem; }
+  .site-nav { gap:1rem; }
+  .site-nav a { min-height:2.3rem; }
   .site-nav .start span { display:none; }
   .worksheet { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .worksheet label .hint { display:block; font-size:.78rem; }
   .explain { grid-template-columns:1fr; gap:1rem; }
-  .landscape { background-size:auto,auto 100%; background-position:center,right; }
+  .landscape { background:none; padding-bottom:0; }
+  .landscape::after { content:""; display:block; height:6.5rem; margin-top:.85rem; background:linear-gradient(180deg,var(--paper),transparent 40%),url("/meadow.webp") center 65% / cover; }
   .landscape > div { max-width:100%; }
-  .landscape > div > .lede { background:var(--paper); padding:.4rem; border-radius:.2rem; }
-  .landscape h1 { width:fit-content; background:var(--paper); }
   .analytics-consent:not([hidden]) { gap:.3rem; }
 }

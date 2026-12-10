@@ -516,6 +516,7 @@ textarea:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
 footer { background:#354637; color:#faf5e8; box-shadow:0 0 0 100vmax #354637; clip-path:inset(0 -100vmax); padding:1.5rem 0 2rem; margin-top:2.5rem; }
 footer .foot-top { padding:0 0 1rem; margin-bottom:1rem; border:0; border-bottom:1px solid #788477; gap:1rem; }
 footer a,footer .footer-nav button { color:#faf0d9; }
+footer :focus-visible { outline:3px solid #ffe3aa; outline-offset:3px; }
 footer .wordmark { color:#fff9eb; }
 footer p { max-width:110ch; }
 @media (prefers-color-scheme:dark) {

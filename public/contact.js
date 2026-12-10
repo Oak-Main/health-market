@@ -3,6 +3,7 @@ const fields = document.getElementById('draft-fields');
 const link = document.getElementById('draft-link');
 // The CDN may rewrite the HTML mailto link before its email decoder runs.
 const recipient = 'mailto:admin@oakandmain.dev';
+link.href = recipient;
 fields.hidden = false;
 fields.addEventListener('input', () => {
   const subject = document.getElementById('subject').value;

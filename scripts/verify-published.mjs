@@ -21,6 +21,7 @@ const stylesheet = versioned('styles.css');
 const csp = asset('_headers').toString().match(/^\s*Content-Security-Policy:[ \t]*(.+)$/m)[1];
 const pages = [
   ['/', 'Subsidy Dropoff — find the income where your ACA subsidy disappears', 'Find the dollar that costs you everything.'],
+  ['/open-enrollment', 'Open enrollment — Subsidy Dropoff', 'Open enrollment'],
   ['/privacy', 'Privacy Policy — Subsidy Dropoff', 'Privacy Policy'],
   ['/terms', 'Terms of Use — Subsidy Dropoff', 'Terms of Use'],
   ['/contact', 'Contact — Subsidy Dropoff', 'Contact'],
@@ -40,9 +41,10 @@ function quote(planYear, zip, countyFips, ages = [40], status = 200) {
   return post('/api/estimate', { planYear, zip, countyFips, ages, income: 46000, householdSize: ages.length }, status);
 }
 async function verifyPages() {
-  for (const { bytes, path } of [app, consent, stylesheet]) {
+  for (const { bytes, path } of [app, consent, stylesheet, versioned('contact.js')]) {
     assert.deepEqual(Buffer.from(await (await get(path)).arrayBuffer()), bytes, `Published asset bytes differ: ${path}`);
   }
+  assert.deepEqual(Buffer.from(await (await get('/meadow.webp')).arrayBuffer()), asset('meadow.webp'));
   for (const [path, title, heading] of pages) {
     const res = await get(path, { redirect: 'manual' });
     assert.equal(res.headers.get('content-security-policy'), csp, `Published CSP differs: ${path}`);
@@ -56,8 +58,15 @@ async function verifyPages() {
     const footer = html.match(/<nav class="footer-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     for (const link of ['/privacy', '/terms', '/contact']) assert.ok(footer?.includes(`href="${link}"`), `Missing ${link} link: ${path}`);
     assert.ok(footer?.includes('id="cookie-settings"'), `Missing Cookie settings: ${path}`);
+    if (path === '/' || path === '/open-enrollment') {
+      for (const text of [enrollment.datesSummary, enrollment.ruleStatus, enrollment.stateNote, enrollment.federalSep.summary]) {
+        assert.ok(html.includes(text), `Published enrollment guidance differs: ${path}`);
+      }
+    }
+    if (path === '/contact') {
+      assert.ok(html.includes(`<script src="${versioned('contact.js').path}" defer></script>`), 'Wrong contact draft controller');
+    }
     if (path === '/') {
-      assert.ok(html.includes(enrollment.ruleStatus));
       assert.ok(html.includes(`<script src="${app.path}" type="module">`), 'Published homepage references a previous calculator script');
     } else {
       assert.doesNotMatch(html, /<form\b|\/app\.js/);

@@ -7,20 +7,19 @@
 <meta name="description" content="Contact Subsidy Dropoff, operated by Oak and Main Developers LLC.">
   <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://subsidydropoff.com/contact">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 11h13v13h6v5H2z' fill='%230e7c7b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/styles.css?v=7d03b1ced40ad599">
+<link rel="icon" href="/drop.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=e9aa1a90ac2fd9d1">
 <script src="/ga4.js?v=8dba5169436a03cb" defer></script>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <div class="brand">
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M2 11h13v13h6v5H2z" fill="var(--teal)"/>
-    </svg>
-    <span>Subsidy Dropoff</span>
-  </div>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="Subsidy Dropoff home"><span class="monogram" aria-hidden="true">SD</span>SubsidyDropoff</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/#how-it-works">How it works</a><a href="/open-enrollment">Open enrollment</a><a href="/contact" aria-current="page">Contact</a>
+    <a class="start" href="/#estimate">Start an estimate <span aria-hidden="true">→</span></a>
+  </nav>
 </header>
 
 <section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
@@ -33,11 +32,21 @@
 </section>
 
 <main tabindex="-1">
-  <h1>Contact</h1>
-  <p>Oak and Main Developers LLC, 1223 Cleveland Ave, Suite 200, San Diego, CA 92103. Email: <a href="mailto:admin@oakandmain.dev">admin@oakandmain.dev</a>.</p>
+<div class="contact-grid"><section class="contact-intro"><h1>Contact</h1><h2>We’re here to help.<br>Let’s connect.</h2>
+<p class="lede">Have a question about an estimate, a source or something on the site? Write to the team at Oak and Main.</p>
+<a class="email-link" href="mailto:admin@oakandmain.dev">admin@oakandmain.dev</a>
+<aside class="corrections"><h3>Suggest a correction</h3><p>Include the page link and the detail we should check. Leave out application IDs, Social Security numbers and household financial information.</p></aside></section>
+<section class="draft"><h2>Send us a message</h2><p>Prepare a draft here, then review and send it in your email app.</p>
+<div id="draft-fields" hidden><label for="subject">Subject</label><input id="subject" maxlength="150" placeholder="How can we help?"><label for="message">Message</label><textarea id="message" rows="5" maxlength="1600"></textarea></div>
+<a class="btn" id="draft-link" href="mailto:admin@oakandmain.dev">Open email draft →</a></section></div>
+<div class="office"><p>Oak and Main Developers LLC, 1223 Cleveland Ave, Suite 200, San Diego, CA 92103. Email: <a href="mailto:admin@oakandmain.dev">admin@oakandmain.dev</a>.</p></div>
 </main>
-
 <footer>
+  <div class="foot-top"><a class="wordmark" href="/"><span class="monogram" aria-hidden="true">SD</span>SubsidyDropoff</a>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="/">Calculator</a><a href="/open-enrollment">Open enrollment</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/contact">Contact</a>
+    <button type="button" id="cookie-settings" aria-controls="analytics-consent">Cookie settings</button>
+  </nav></div>
   <p id="disclaimer">
     This website is not the Health Insurance Marketplace website and is not affiliated
     with the U.S. government. It provides estimates only and may not display all
@@ -46,15 +55,8 @@
     <a href="https://www.healthcare.gov" rel="noopener">HealthCare.gov</a> or your
     state's Marketplace.
   </p>
-  <nav class="footer-nav" aria-label="Footer">
-    <a href="/">Calculator</a>
-    <a href="/privacy">Privacy Policy</a>
-    <a href="/terms">Terms of Use</a>
-    <a href="/contact">Contact</a>
-    <button type="button" id="cookie-settings" aria-controls="analytics-consent">Cookie settings</button>
-  </nav>
 </footer>
-
 </div>
+<script src="/contact.js?v=52a22336cb1139fc" defer></script>
 </body>
 </html>

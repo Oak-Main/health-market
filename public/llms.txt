@@ -1,0 +1,10 @@
+# Subsidy Dropoff
+
+> Exact 2027 ACA 400% FPL subsidy cliff calculator, interactive MAGI buffer gauge, regional HHS poverty tables, and IRS pre-tax MAGI reduction guides.
+
+## Canonical Markdown Mirrors
+
+- [2027 ACA 400% FPL Subsidy Cliff Calculator & MAGI Buffer Gauge](https://subsidydropoff.com/index.md) — HealthCare.gov lists November 1, 2026 through January 15, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.
+- [2027 ACA 400% FPL Subsidy Cliff Chart (48 States, Alaska & Hawaii)](https://subsidydropoff.com/fpl-cliff-chart-2027.md) — Official 2027 ACA 400% Federal Poverty Line subsidy cliff thresholds from HHS FR Doc. 2026-00755: $63,840 (1p), $86,560 (2p), $132,000 (4p) in 48 states, $79,800 in Alaska, and $73,440 in Hawaii.
+- [How to Lower ACA MAGI Below 400% FPL in 2027](https://subsidydropoff.com/strategies/lower-magi-below-400-fpl.md) — Official 2027 IRS pre-tax contribution limits ($25,500 401(k), $7,500 IRA, $4,500 self / $9,000 family HSA + $1,000 catch-up) and statutory ACA MAGI add-backs to stay below the 400% FPL cliff.
+- [Early Retiree Couple ACA Subsidy Cliff Worked Scenario ($86,560 Cutoff)](https://subsidydropoff.com/scenarios/early-retiree-couple-aca-cliff.md) — Worked 2027 ACA subsidy cliff scenario for a 2-person early retiree couple around the $86,560 400% FPL threshold showing Safe, Caution, and Breach zones and exact rescue dollars.

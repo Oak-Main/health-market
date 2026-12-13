@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subsidy Dropoff — find the income where your ACA subsidy disappears</title>
+<title>Subsidy Dropoff — 2027 ACA 400% FPL Subsidy Cliff Calculator &amp; MAGI Buffer Gauge</title>
 <meta name="description" content="HealthCare.gov lists November 1, 2026 through January 15, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://subsidydropoff.com/">
-<meta property="og:title" content="Subsidy Dropoff">
+<link rel="alternate" type="text/markdown" href="https://subsidydropoff.com/index.md">
+<meta property="og:title" content="Subsidy Dropoff — 2027 ACA 400% FPL Subsidy Cliff Calculator">
 <meta property="og:description" content="HealthCare.gov lists November 1, 2026 through January 15, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.">
 <meta name="twitter:description" content="HealthCare.gov lists November 1, 2026 through January 15, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.">
 <meta property="og:type" content="website">
@@ -18,98 +19,294 @@
      CSP in public/_headers forbids inline script. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0DNS1H8NK"></script>
 <script src="/ga4.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://subsidydropoff.com/#organization",
+      "name": "Subsidy Dropoff",
+      "url": "https://subsidydropoff.com/",
+      "description": "Independent ACA 400% Federal Poverty Line subsidy cliff calculator and statutory reference guides powered by HHS poverty guidelines and IRS Rev. Proc. 2026-26."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://subsidydropoff.com/#calculator",
+      "name": "Subsidy Dropoff — 2027 ACA 400% FPL Subsidy Cliff Calculator & MAGI Buffer Gauge",
+      "url": "https://subsidydropoff.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "dateModified": "2026-12-13",
+      "isAccessibleForFree": true,
+      "publisher": { "@id": "https://subsidydropoff.com/#organization" },
+      "description": "Calculates exact 2027 ACA 400% Federal Poverty Line subsidy dropoff thresholds ($63,840 single, $86,560 couple, $132,000 family of four in 48 states), live MAGI buffer zones, and pre-tax rescue dollars needed."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://subsidydropoff.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the 2027 ACA 400% FPL subsidy cliff for a two-person household?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For plan year 2027 in the 48 contiguous states and DC, 400% of the 2026 HHS Federal Poverty Line (FR Doc. 2026-00755) is $86,560 for a two-person tax household ($63,840 for one person and $132,000 for four people). Earning $86,561 drops the federal premium tax credit to $0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 2027 HealthCare.gov Open Enrollment deadlines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HealthCare.gov lists December 15, 2026 as the deadline for January 1, 2027 coverage and January 15, 2027 as the deadline for February 1, 2027 coverage. City of Columbus v. Kennedy (4th Cir. No. 26-1938) remains undecided as of December 13, 2026, and a later ruling could change the closing date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a household drop MAGI below the 2027 400% FPL cliff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Taxpayers reduce ACA Modified Adjusted Gross Income dollar-for-dollar using pre-tax 2027 contributions up to IRS limits: $25,500 for traditional 401(k) plans, $7,500 for deductible traditional IRAs, and $4,500 self-only or $9,000 family HSA contributions plus $1,000 age 55+ catch-ups."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <div class="brand">
+<div class="site-header">
+  <a class="brand" href="/">
     <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M2 11h13v13h6v5H2z" fill="var(--teal)"/>
     </svg>
     <span>Subsidy Dropoff</span>
-  </div>
-</header>
+  </a>
+  <nav class="site-nav" aria-label="Primary guides">
+    <a href="/" aria-current="page">Calculator</a>
+    <a href="/fpl-cliff-chart-2027">2027 FPL Cliff Chart</a>
+    <a href="/strategies/lower-magi-below-400-fpl">Lower MAGI Strategies</a>
+    <a href="/scenarios/early-retiree-couple-aca-cliff">Early Retiree Scenario</a>
+  </nav>
+</div>
 
 <main>
-  <h1>Find the dollar that costs you everything.</h1>
-  <p class="lede">
-    The enhanced premium tax credits lapsed on 31&nbsp;December&nbsp;2025. Earning
-    <strong>one dollar</strong> over 400% of the federal poverty line no longer reduces
-    your health-insurance subsidy &mdash; it removes all of it. For a couple in their
-    sixties that can be more than $17,000 a year.
-  </p>
-  <p class="lede">
-    This tool finds your exact number, tells you how much headroom you have left, and
-    shows the arithmetic behind it.
-  </p>
-  <p class="status-note">
-    Rule status as of November 2026: the enhanced credits lapsed 31&nbsp;December&nbsp;2025
-    and Congress has not enacted an extension, so the 400% FPL cap applies to the 2026
-    and 2027 estimates below.
-  </p>
+<article id="aca-subsidy-cliff-calculator">
+  <header>
+    <p class="freshness-bar">
+      <span class="freshness-badge">Last updated: 2026-12-13</span>
+      <span>Changelog: Verified Dec 15, 2026 (Jan 1 coverage) &amp; Jan 15, 2027 (Feb 1 coverage) cutoffs and Fourth Circuit docket No. 26-1938 status.</span>
+    </p>
+
+    <h1>2027 ACA 400% FPL Subsidy Cliff Calculator &amp; MAGI Buffer Gauge</h1>
+
+    <p class="aeo-bluf">
+      The enhanced premium tax credits lapsed on 31&nbsp;December&nbsp;2025, restoring the hard 400% Federal Poverty Line subsidy cliff for plan year 2027. Earning one dollar above 400% FPL&mdash;$63,840 for one person, $86,560 for a couple, or $132,000 for four people in the 48 contiguous states&mdash;eliminates 100% of the federal ACA premium tax credit at once. Use the interactive MAGI buffer gauge below to measure your exact headroom and pre-tax rescue dollars needed.
+    </p>
+
+    <aside aria-label="Key facts" class="aeo-key-facts">
+      <h2>Key facts &amp; primary sources</h2>
+      <ul>
+        <li><strong>400% FPL cliff governs 2027:</strong> <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" rel="noopener">IRS Rev. Proc. 2026-26</a> sets the 2027 applicable percentage ceiling at 10.22% and terminates eligibility above 400% FPL after Congress enacted no extension (<a href="https://www.congress.gov/bill/119th-congress/house-bill/1834/all-actions" rel="noopener">H.R. 1834 status</a>).</li>
+        <li><strong>2027 HHS poverty thresholds:</strong> <a href="https://www.federalregister.gov/d/2026-00755" rel="noopener">HHS FR Doc. 2026-00755</a> sets 400% FPL at $63,840 (1 person), $86,560 (2 people), and $132,000 (4 people) in 48 states/DC; $79,800 (1 person) in Alaska; and $73,440 (1 person) in Hawaii.</li>
+        <li><strong>2027 HealthCare.gov deadlines:</strong> <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/" rel="noopener">HealthCare.gov dates and deadlines</a> requires plan selection by December 15, 2026 for January 1, 2027 coverage and January 15, 2027 for February 1, 2027 coverage.</li>
+        <li><strong>Pending Fourth Circuit appeal:</strong> <em>City of Columbus v. Kennedy</em> (4th Cir. No. 26-1938, argued October 30, 2026) showed no published decision on the <a href="https://www.ca4.uscourts.gov/opinions/recent-opinions" rel="noopener">Fourth Circuit recent opinions list</a> when checked December 13, 2026.</li>
+      </ul>
+    </aside>
+
+    <p class="status-note">
+      Rule status as of December 2026: the enhanced credits lapsed 31&nbsp;December&nbsp;2025
+      and Congress has not enacted an extension, so the 400% FPL cap applies to the 2026
+      and 2027 estimates below.
+    </p>
+  </header>
 
   <section id="oe" class="oe-panel">
     <h2>2027 coverage &mdash; Open Enrollment dates</h2>
     <p class="oe-line">For 2027 coverage on HealthCare.gov, open enrollment runs from November 1, 2026 through January 15, 2027. Choose a plan by December 15, 2026 for January 1 coverage. Later selections through January 15 start February 1. Pay your first premium on time for coverage to begin.</p>
-    <p class="oe-note">On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 5, 2026. A later ruling could change the dates.</p>
+    <p class="oe-note">On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on December 13, 2026. A later ruling could change the dates.</p>
     <p class="oe-note">If your state runs its own enrollment website, its deadlines may differ. Check your state Marketplace. <a href="https://www.healthcare.gov/marketplace-in-your-state/">Find your Marketplace</a>.</p>
-    <p class="oe-note">Checked <time datetime="2026-11-05">November 5, 2026</time>.
+    <p class="oe-note">Checked <time datetime="2026-12-13">December 13, 2026</time>.
       <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/">HealthCare.gov deadlines</a> ·
       <a href="https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf">Court order</a> ·
       <a href="https://www.ca4.uscourts.gov/oral-argument/oral-argument-audio-files">Fourth Circuit argument</a>.
     </p>
   </section>
 
-  <h2>Estimate</h2>
-  <form id="f" novalidate>
-    <div class="field">
-      <label for="zip">ZIP code</label>
-      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"
-             pattern="[0-9]{5}" maxlength="5" placeholder="77002" required>
+  <section id="magi-cliff-buffer-calculator" data-aeo-interactive="true">
+    <h2>Interactive MAGI Cliff Buffer Gauge &amp; Calculator</h2>
+
+    <div id="bufferGauge" class="gauge-card gauge--safe" role="region" aria-label="MAGI cliff buffer status" aria-live="polite">
+      <div class="gauge-header">
+        <span id="gaugeBadge" class="gauge-badge">Safe Zone</span>
+        <span id="gaugeThresholdLabel" class="hint">2027 400% FPL Cutoff: $86,560</span>
+      </div>
+      <p id="gaugeHeadline" class="gauge-headline">$4,560 below the 2027 cliff</p>
+      <p id="gaugeSummary" class="gauge-sub">Your $82,000 MAGI sits more than $2,500 below the $86,560 two-person cliff in the 48 contiguous states. Pre-tax rescue needed: $0.</p>
+
+      <div class="gauge-svg-wrap" id="gaugeMeter" role="meter" aria-label="MAGI percentage of 400% FPL threshold" aria-valuemin="0" aria-valuemax="120" aria-valuenow="95" aria-valuetext="Safe Zone: $82,000 MAGI, $4,560 below $86,560 threshold">
+        <svg class="gauge-svg" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="100" height="12" fill="#e2ded9"/>
+          <rect id="gaugeFill" x="0" y="0" width="79" height="12" fill="#10B981"/>
+          <rect x="83" y="0" width="0.8" height="12" fill="#0b0d0f"/>
+        </svg>
+        <div class="gauge-scale">
+          <span>$0 MAGI</span>
+          <span id="gaugeCliffTick">400% FPL Cliff ($86,560)</span>
+          <span id="gaugeMaxTick">120% of Cliff</span>
+        </div>
+      </div>
+
+      <dl class="gauge-metrics">
+        <div class="gauge-metric"><dt>400% FPL Cliff</dt><dd id="metricCliff">$86,560</dd></div>
+        <div class="gauge-metric"><dt>MAGI Buffer</dt><dd id="metricBuffer">+$4,560</dd></div>
+        <div class="gauge-metric"><dt>Risk Zone</dt><dd id="metricZone">Safe</dd></div>
+        <div class="gauge-metric"><dt>Pre-Tax Rescue Needed</dt><dd id="metricRescue">$0</dd></div>
+      </dl>
+
+      <div class="slider-row">
+        <label for="magiSlider">Slide annual MAGI to test cliff proximity: <strong id="sliderReadout">$82,000</strong></label>
+        <input id="magiSlider" type="range" min="20000" max="115000" step="1" value="82000" aria-describedby="gaugeSummary">
+        <div class="preset-row" aria-label="Example 2-person 48-state scenarios">
+          <button type="button" class="preset-btn" data-preset-magi="82000">Safe: $82,000 (+$4,560)</button>
+          <button type="button" class="preset-btn" data-preset-magi="85500">Caution: $85,500 (+$1,060)</button>
+          <button type="button" class="preset-btn" data-preset-magi="86561">Breach: $86,561 ($1 over)</button>
+        </div>
+      </div>
     </div>
-    <div class="field">
-      <label for="planYear">Plan year</label>
-      <select id="planYear" name="planYear">
-        <option value="2026" selected>2026</option>
-        <option value="2027">2027</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="householdSize">Household size <span class="hint">(tax household)</span></label>
-      <input id="householdSize" name="householdSize" type="number" min="1" max="20" value="2" required>
-    </div>
-    <div class="field">
-      <label for="income">Expected income <span class="hint">(annual MAGI)</span></label>
-      <input id="income" name="income" type="number" min="0" step="0.01" value="80000" required>
-    </div>
-    <div class="field field--wide">
-      <label for="ages">Ages of people needing coverage <span class="hint">comma separated</span></label>
-      <input id="ages" name="ages" inputmode="numeric" placeholder="60, 58" value="60, 58" required>
-    </div>
-    <input type="hidden" id="countyFips" name="countyFips" value="">
-    <div class="field field--wide">
-      <button id="go" type="submit">Find my dropoff point</button>
-      <details id="income-check">
-        <summary>Check the federal income range without a ZIP quote</summary>
-        <p>Use the plan year, household size and expected income above. This checks income only. Access to Medicaid, Medicare or affordable job-based coverage and other eligibility rules can affect your credit.</p>
-        <label for="region">Where does your tax household live?</label>
-        <select id="region">
-          <option value="">Choose your location</option>
-          <option value="contiguous">48 contiguous states or DC</option>
+
+    <form
+      id="f"
+      toolname="calculate_2027_aca_400_fpl_dropoff"
+      tooldescription="Calculate the exact 2027 ACA 400% Federal Poverty Line subsidy cliff threshold, MAGI buffer dollars, risk zone (safe, caution, or breach), and pre-tax rescue dollars needed for a U.S. tax household."
+      novalidate
+    >
+      <div class="field">
+        <label for="planYear">Plan year</label>
+        <select id="planYear" name="planYear" toolparamdescription="ACA Marketplace coverage year: 2027 (2026 HHS guidelines) or 2026 (2025 HHS guidelines)">
+          <option value="2027" selected>2027</option>
+          <option value="2026">2026</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="region">State region</label>
+        <select id="region" name="stateGroup" toolparamdescription="HHS poverty guideline region: contiguous (48 states and DC), alaska, or hawaii">
+          <option value="contiguous" selected>48 contiguous states or DC</option>
           <option value="alaska">Alaska</option>
           <option value="hawaii">Hawaii</option>
         </select>
-        <label for="monthlyBenchmark">Monthly benchmark premium, if known ($)</label>
-        <input id="monthlyBenchmark" type="number" min="0.01" step="0.01" aria-describedby="benchmark-hint">
-        <p class="hint" id="benchmark-hint">Optional. Use the second-lowest-cost Silver premium from your Marketplace for the people seeking coverage, before tax credits.</p>
-        <button class="choice" id="check-limits" type="submit">Check income limits</button>
-      </details>
-      <p class="err" id="err" role="alert"></p>
-    </div>
-  </form>
+      </div>
+      <div class="field">
+        <label for="householdSize">Household size <span class="hint">(tax household)</span></label>
+        <input id="householdSize" name="householdSize" type="number" min="1" max="20" value="2" required toolparamdescription="Number of people on the federal tax return (integer 1 to 20)">
+      </div>
+      <div class="field">
+        <label for="income">Expected annual MAGI ($)</label>
+        <input id="income" name="magi" type="number" min="0" step="1" value="82000" required toolparamdescription="Projected annual ACA Modified Adjusted Gross Income in U.S. dollars">
+      </div>
+      <div class="field">
+        <label for="zip">ZIP code <span class="hint">(optional for local SLCSP quote)</span></label>
+        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="77002" toolparamdescription="Optional 5-digit U.S. ZIP code for county benchmark SLCSP lookup">
+      </div>
+      <div class="field">
+        <label for="ages">Ages needing coverage <span class="hint">comma separated</span></label>
+        <input id="ages" name="ages" inputmode="numeric" placeholder="60, 58" value="60, 58" toolparamdescription="Comma-separated ages of household members seeking Marketplace coverage">
+      </div>
+      <input type="hidden" id="countyFips" name="countyFips" value="">
+      <div class="field field--wide">
+        <div class="choices">
+          <button id="check-buffer" type="submit">Update MAGI Buffer</button>
+          <button id="go" type="submit" class="choice">Estimate with ZIP benchmark</button>
+        </div>
+        <details id="income-check">
+          <summary>Check federal income range &amp; custom monthly benchmark</summary>
+          <p>Use the plan year, state region, household size, and annual MAGI above. Access to Medicaid, Medicare, or affordable job-based coverage also affects credit eligibility.</p>
+          <label for="monthlyBenchmark">Monthly benchmark premium, if known ($)</label>
+          <input id="monthlyBenchmark" name="monthlyBenchmark" type="number" min="0.01" step="0.01" aria-describedby="benchmark-hint" toolparamdescription="Optional user-supplied monthly second-lowest-cost Silver plan (SLCSP) premium in USD">
+          <p class="hint" id="benchmark-hint">Optional. Enter the second-lowest-cost Silver premium from HealthCare.gov or your state Marketplace before tax credits.</p>
+          <button class="choice" id="check-limits" type="submit">Check income limits</button>
+        </details>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </form>
 
-  <div id="out" aria-live="polite"></div>
+    <div id="out" aria-live="polite"></div>
+  </section>
+
+  <section id="2027-fpl-cliff-summary">
+    <h2>2027 400% FPL Cutoff Summary &amp; Deep-Dive Guides</h2>
+    <p>
+      The U.S. Department of Health and Human Services published the 2026 Federal Poverty Guidelines in <a href="https://www.federalregister.gov/d/2026-00755" rel="noopener">FR Doc. 2026-00755</a>, and federal regulations at 26 CFR 1.36B-1(h) apply those exact guidelines to plan year 2027 ACA premium tax credits. Households at or below 400% FPL qualify for credits under IRS Rev. Proc. 2026-26, while households earning one cent above 400% FPL receive zero federal credit.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>2027 ACA 400% Federal Poverty Line Cliff Cutoffs by Region (HHS FR Doc. 2026-00755)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tax Household Size</th>
+            <th scope="col">48 States &amp; DC (400% FPL)</th>
+            <th scope="col">Alaska (400% FPL)</th>
+            <th scope="col">Hawaii (400% FPL)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1 person</td><td>$63,840</td><td>$79,800</td><td>$73,440</td></tr>
+          <tr><td>2 people</td><td>$86,560</td><td>$108,200</td><td>$99,560</td></tr>
+          <tr><td>3 people</td><td>$109,280</td><td>$136,600</td><td>$125,680</td></tr>
+          <tr><td>4 people</td><td>$132,000</td><td>$165,000</td><td>$151,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="spoke-grid">
+      <a class="spoke-card" href="/fpl-cliff-chart-2027">
+        <strong>2027 FPL Cliff Chart (1–8+ People) &rarr;</strong>
+        <span>Full 48-state, Alaska, and Hawaii 400% FPL tables plus the 2027 IRS 2.15%–10.22% contribution schedule.</span>
+      </a>
+      <a class="spoke-card" href="/strategies/lower-magi-below-400-fpl">
+        <strong>How to Lower ACA MAGI Below 400% FPL &rarr;</strong>
+        <span>Official 2027 IRS limits ($25,500 401(k), $7,500 IRA, $4,500/$9,000 HSA + $1,000 catch-up) and ACA MAGI add-backs.</span>
+      </a>
+      <a class="spoke-card" href="/scenarios/early-retiree-couple-aca-cliff">
+        <strong>Early Retiree Couple Cliff Scenario ($86,560) &rarr;</strong>
+        <span>Step-by-step worked example for a couple ages 60 and 58 crossing $86,560 and rescuing $17,553/year in credits.</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="when-to-use-subsidydropoff">
+    <h2>When to Use SubsidyDropoff.com</h2>
+    <p>
+      SubsidyDropoff.com calculates exact statutory ACA 400% Federal Poverty Line cutoffs, MAGI headroom buffers, and Form 8962 required contributions without collecting personal data, accounts, or email addresses. Households approaching the 2027 cliff use this tool to model pre-tax rescue contributions before December 31 and before finalizing plan selection on HealthCare.gov or a state Marketplace.
+    </p>
+    <div class="decision-box">
+      <h3>Use SubsidyDropoff.com if&hellip;</h3>
+      <ul>
+        <li><strong>You are near the 2027 400% FPL threshold:</strong> You want an instant Safe, Caution, or Breach buffer check ($63,840 single / $86,560 couple / $132,000 family of four) and exact pre-tax rescue dollars needed.</li>
+        <li><strong>You are an early retiree or self-employed filer:</strong> You need to test how capital gains, Roth conversions, or year-end invoices affect 2027 premium tax credit eligibility.</li>
+        <li><strong>Use HealthCare.gov or your state Marketplace instead if:</strong> You are ready to compare provider networks, verify official APTC eligibility, or live in a state-based exchange (such as California, New York, or Oregon in 2027) that offers supplemental state subsidies.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="frequently-asked-questions">
+    <h2>Frequently Asked Questions</h2>
+    <p>
+      Federal tax law under Internal Revenue Code Section 36B and IRS Form 8962 instructions govern every ACA premium tax credit calculation for plan year 2027. The answers below summarize the exact statutory cliff thresholds, current open enrollment dates, and verified IRS pre-tax accounts that reduce ACA Modified Adjusted Gross Income.
+    </p>
+    <h3>What is the 2027 ACA 400% FPL subsidy cliff for a two-person household?</h3>
+    <p>For plan year 2027 in the 48 contiguous states and DC, 400% of the 2026 HHS Federal Poverty Line (FR Doc. 2026-00755) is $86,560 for a two-person tax household ($63,840 for one person and $132,000 for four people). Earning $86,561 drops the federal premium tax credit to $0.</p>
+    <h3>What are the 2027 HealthCare.gov Open Enrollment deadlines?</h3>
+    <p>HealthCare.gov lists December 15, 2026 as the deadline for January 1, 2027 coverage and January 15, 2027 as the deadline for February 1, 2027 coverage. <em>City of Columbus v. Kennedy</em> (4th Cir. No. 26-1938) remains undecided as of December 13, 2026, and a later ruling could change the closing date.</p>
+    <h3>How can a household drop MAGI below the 2027 400% FPL cliff?</h3>
+    <p>Taxpayers reduce ACA Modified Adjusted Gross Income dollar-for-dollar using pre-tax 2027 contributions up to IRS limits: $25,500 for traditional 401(k) plans, $7,500 for deductible traditional IRAs, and $4,500 self-only or $9,000 family HSA contributions plus $1,000 age 55+ catch-ups.</p>
+  </section>
+</article>
 </main>
 
 <footer>

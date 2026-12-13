@@ -580,3 +580,9 @@ footer p { max-width:110ch; }
 .magi-buffer input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .magi-buffer output { color: inherit; display: block; font-variant-numeric: tabular-nums; }
 .magi-buffer p { margin: 0.5rem 0 0; }
+
+@media (prefers-color-scheme: dark) {
+  .magi-buffer { --buffer-ink: #f2c477; }
+  .magi-buffer[data-range="below"] { --buffer-ink: #a0ddb0; }
+  .magi-buffer[data-range="above"] { --buffer-ink: #f7a394; }
+}

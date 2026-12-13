@@ -65,6 +65,20 @@ function renderUnavailable(u) {
   }
 }
 
+function renderMagiBuffer(cutoff) {
+  if (!Number.isSafeInteger(cutoff) || cutoff <= 0) return "";
+  const windowCents = 500_000;
+  return `<section class="magi-buffer" data-range="near" aria-labelledby="magi-buffer-title">
+    <h3 id="magi-buffer-title">MAGI cliff buffer</h3>
+    <label for="magi-buffer">Illustrative annual MAGI</label>
+    <input id="magi-buffer" type="range" min="${Math.max(0, cutoff - windowCents)}"
+      max="${cutoff + windowCents}" step="100" value="${cutoff}" data-cutoff="${cutoff}"
+      aria-describedby="magi-buffer-note" aria-valuetext="${usd(cutoff)}, at the upper income threshold">
+    <output id="magi-buffer-value" for="magi-buffer" aria-live="polite">${usd(cutoff)} · At the upper income threshold</output>
+    <p id="magi-buffer-note">Compare an income with the upper federal limit for this household and year. The slider does not change your estimate or determine eligibility.</p>
+  </section>`;
+}
+
 function renderResult(d) {
   const r = d.result;
   const { ptc, cliff, csr, benchmark } = r;
@@ -119,6 +133,7 @@ function renderResult(d) {
       <div class="cell"><dt>Your share of income</dt><dd>${(ptc.applicablePercentage / 100).toFixed(2)}%</dd></div>
       <div class="cell"><dt>Cost-sharing level</dt><dd>${esc(csr.variant.replace("csr-", "").replace("-", " "))}</dd></div>
     </dl>
+    ${renderMagiBuffer(cliff.cliffIncome)}
     <details>
       <summary>Show the arithmetic</summary>
       ${steps}
@@ -205,7 +220,7 @@ async function submit(event) {
       err.textContent = data.problems.map((p) => `${p.field}: ${p.message}`).join(" · ");
       out.innerHTML = "";
     } else if (data.ok && incomeOnly) {
-      out.innerHTML = `${renderIncomeCheck(data)}<p class="disclaimer">${esc(data.disclaimer)}</p>`;
+      out.innerHTML = `${renderIncomeCheck(data)}${renderMagiBuffer(data.maximumIncome)}<p class="disclaimer">${esc(data.disclaimer)}</p>`;
     } else if (data.ok) {
       out.innerHTML = renderResult(data);
       renderProvenance(data);
@@ -245,4 +260,18 @@ out.addEventListener("click", (event) => {
 // A fresh ZIP invalidates any previously chosen county.
 $("zip").addEventListener("input", () => {
   $("countyFips").value = "";
+});
+
+out.addEventListener("input", (event) => {
+  const slider = event.target;
+  if (slider.id !== "magi-buffer") return;
+  const delta = slider.valueAsNumber - Number(slider.dataset.cutoff);
+  const difference = usd(Math.abs(delta));
+  const status = delta === 0 ? "At the upper income threshold"
+    : delta > 0 ? `${difference} above the upper income threshold`
+    : `${difference} below the upper income threshold`;
+  slider.closest(".magi-buffer").dataset.range = delta > 0 ? "above" : delta > -100_000 ? "near" : "below";
+  const valueText = `${usd(slider.valueAsNumber)} · ${status}`;
+  $("magi-buffer-value").textContent = valueText;
+  slider.setAttribute("aria-valuetext", valueText);
 });

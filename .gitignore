@@ -5,3 +5,7 @@ dist/
 .next/downloads/
 
 .benchmark-refresh-*/
+
+/public/_aeo_kv/
+/public/aeo/
+/public/llms.txt

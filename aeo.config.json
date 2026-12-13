@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "SubsidyDropoff",
+  "origin": "https://subsidydropoff.com",
+  "description": "Independent ACA Marketplace estimates and enrollment guidance.",
+  "pages": [
+    {
+      "id": "marketplace-enrollment-2027",
+      "path": "/open-enrollment",
+      "file": "open-enrollment.html",
+      "section": "federal-enrollment-dates",
+      "title": "2027 HealthCare.gov enrollment deadlines",
+      "description": "Federal Marketplace deadlines and coverage start dates.",
+      "fact_ids": [
+        "federal-enrollment-january-start-2027",
+        "federal-enrollment-end-2027"
+      ],
+      "stale_blacklist": [
+        "open enrollment ends on december 15",
+        "open enrollment closes december 15"
+      ]
+    }
+  ],
+  "canonical_facts": [
+    {
+      "id": "federal-enrollment-january-start-2027",
+      "value": "December 15, 2026",
+      "jurisdiction": "United States",
+      "applies_to": "HealthCare.gov plan selection for January 1, 2027 coverage",
+      "effective_on": "2026-11-01",
+      "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+      "source_title": "HealthCare.gov dates and deadlines",
+      "verified_on": "2026-12-13"
+    },
+    {
+      "id": "federal-enrollment-end-2027",
+      "value": "January 15, 2027",
+      "jurisdiction": "United States",
+      "applies_to": "HealthCare.gov open-enrollment close for the 2027 plan year",
+      "effective_on": "2026-11-01",
+      "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+      "source_title": "HealthCare.gov dates and deadlines",
+      "verified_on": "2026-12-13"
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "When is the deadline for January 1, 2027 Marketplace coverage?",
+      "page_id": "marketplace-enrollment-2027"
+    },
+    {
+      "query": "When does federal Marketplace enrollment close for 2027?",
+      "page_id": "marketplace-enrollment-2027"
+    }
+  ]
+}

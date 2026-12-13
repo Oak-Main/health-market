@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "origin": "https://subsidydropoff.com",
+  "name": "Subsidy Dropoff",
+  "description": "Exact 2027 ACA 400% FPL subsidy cliff calculator, interactive MAGI buffer gauge, regional HHS poverty tables, and IRS pre-tax MAGI reduction guides.",
+  "stale_blacklist": [
+    "Rule status as of November 2026",
+    "Checked November 28, 2026"
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "title": "2027 ACA Subsidy Cliff Calculator and MAGI Buffer Gauge",
+      "description": "Calculate your exact 2027 400% FPL subsidy cliff threshold, MAGI buffer zone, and pre-tax rescue dollars needed to preserve your ACA premium tax credit."
+    },
+    {
+      "id": "fpl-cliff-chart-2027",
+      "path": "/fpl-cliff-chart-2027",
+      "file": "fpl-cliff-chart-2027/index.html",
+      "title": "2027 ACA 400% FPL Subsidy Cliff Chart (48 States, Alaska, Hawaii)",
+      "description": "Official 2027 plan year 400% Federal Poverty Line cutoffs from HHS FR Doc. 2026-00755 for 48 contiguous states, Alaska, and Hawaii."
+    },
+    {
+      "id": "lower-magi-below-400-fpl",
+      "path": "/strategies/lower-magi-below-400-fpl",
+      "file": "strategies/lower-magi-below-400-fpl/index.html",
+      "title": "How to Lower ACA MAGI Below 400% FPL in 2027",
+      "description": "Official 2027 IRS pre-tax limits for 401(k), traditional IRA, and HSA accounts plus statutory ACA MAGI add-backs under IRC Section 36B."
+    },
+    {
+      "id": "early-retiree-couple-aca-cliff",
+      "path": "/scenarios/early-retiree-couple-aca-cliff",
+      "file": "scenarios/early-retiree-couple-aca-cliff/index.html",
+      "title": "Early Retiree Couple ACA Subsidy Cliff Worked Scenario ($86,560)",
+      "description": "Worked 2027 MAGI cliff scenario for a two-person early retiree household around the $86,560 400% FPL cutoff with exact pre-tax rescue steps."
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "section_id": "aca-subsidy-cliff-calculator",
+      "queries": [
+        "2027 ACA 400% FPL subsidy cliff calculator",
+        "how much MAGI buffer before losing ACA premium tax credit in 2027",
+        "2027 HealthCare.gov open enrollment deadline December 15 January 15"
+      ]
+    },
+    {
+      "file": "fpl-cliff-chart-2027/index.html",
+      "path": "/fpl-cliff-chart-2027",
+      "section_id": "fpl-cliff-chart-2027",
+      "queries": [
+        "2027 ACA 400% FPL income limits chart 48 states Alaska Hawaii",
+        "what is 400 percent federal poverty line for 2 people in 2027",
+        "2026 HHS poverty guidelines FR Doc 2026-00755 ACA 2027"
+      ]
+    },
+    {
+      "file": "strategies/lower-magi-below-400-fpl/index.html",
+      "path": "/strategies/lower-magi-below-400-fpl",
+      "section_id": "lower-magi-below-400-fpl",
+      "queries": [
+        "how to lower ACA MAGI below 400% FPL in 2027",
+        "2027 401k IRA HSA contribution limits to reduce ACA MAGI",
+        "what counts as ACA MAGI add-backs tax-exempt interest Social Security"
+      ]
+    },
+    {
+      "file": "scenarios/early-retiree-couple-aca-cliff/index.html",
+      "path": "/scenarios/early-retiree-couple-aca-cliff",
+      "section_id": "early-retiree-couple-aca-cliff",
+      "queries": [
+        "early retiree couple 2027 ACA subsidy cliff $86,560",
+        "married couple ages 60 and 58 ACA subsidy dropoff at 400% FPL",
+        "how much does $1 over 400% FPL cost an early retiree couple in 2027"
+      ]
+    }
+  ]
+}

@@ -11,12 +11,15 @@ export function SiteHeader() {
           <span className="font-serif text-lg tracking-tight sm:text-xl">Subsidy Dropoff</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          <Link href="/#the-cliff" className="transition-colors hover:text-foreground">
-            The cliff
+        <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+          <Link href="/fpl-cliff-chart-2027" className="transition-colors hover:text-foreground">
+            2027 FPL Chart
           </Link>
-          <Link href="/#demo" className="transition-colors hover:text-foreground">
-            Live example
+          <Link href="/strategies/lower-magi-below-400-fpl" className="transition-colors hover:text-foreground">
+            Lower MAGI
+          </Link>
+          <Link href="/scenarios/early-retiree-couple-aca-cliff" className="transition-colors hover:text-foreground">
+            Early Retiree
           </Link>
           <Link href="/methodology" className="transition-colors hover:text-foreground">
             Methodology

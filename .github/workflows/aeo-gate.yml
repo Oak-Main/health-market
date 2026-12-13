@@ -1,0 +1,63 @@
+name: AEO Master Gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "claude/aca-marketplace-subsidy-estimator-**"
+      - "feat/**"
+
+permissions:
+  contents: read
+
+jobs:
+  aeo-gate:
+    name: Build, Test, Mirror & AEO Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python AEO dependencies
+        run: python -m pip install --upgrade pip beautifulsoup4 httpx
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Typecheck and unit tests
+        run: |
+          npm run typecheck
+          npm run engine:typecheck
+          npm test
+
+      - name: Build Next.js bundle
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npx next build
+
+      - name: Compile CITABLE Markdown mirrors and llms.txt
+        run: python scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir public
+
+      - name: Run Master AEO Build Linter
+        run: python scripts/aeo_build_linter.py --config aeo.config.json --dist-dir public --mode master
+
+      - name: Run AEO Cosine Gate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/aeo_cosine_gate.py --config aeo.config.json --dist-dir public
+
+      - name: Upload AEO KV bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-kv-upload
+          path: public/_aeo_kv/kv_upload.json
+          if-no-files-found: error

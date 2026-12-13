@@ -6,6 +6,34 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
 
+/
+  Link: <https://subsidydropoff.com/index.md>; rel="alternate"; type="text/markdown"
+
+/fpl-cliff-chart-2027
+  Link: <https://subsidydropoff.com/fpl-cliff-chart-2027.md>; rel="alternate"; type="text/markdown"
+
+/strategies/lower-magi-below-400-fpl
+  Link: <https://subsidydropoff.com/strategies/lower-magi-below-400-fpl.md>; rel="alternate"; type="text/markdown"
+
+/scenarios/early-retiree-couple-aca-cliff
+  Link: <https://subsidydropoff.com/scenarios/early-retiree-couple-aca-cliff.md>; rel="alternate"; type="text/markdown"
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/strategies/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/scenarios/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
 # The custom domain reuses these URLs when new CMS data is deployed.
 /data/*
   Cache-Control: public, max-age=0, must-revalidate

@@ -1,15 +1,51 @@
-// Subsidy Dropoff — interim front end.
+// Subsidy Dropoff — MAGI Cliff Buffer Gauge, WebMCP Tool Handler & Estimator Front End.
 //
-// Binds to the /api/estimate contract in src/api/handler.ts. Every `unavailable`
-// reason is rendered as its own designed state; nothing is ever filled in with a
-// guessed number. Replaced by the v0 build (see design/v0-prompt.md) — the API
-// contract does not change when it is.
+// Zero PII stored. Strict CSP compliant (no inline styles or eval).
+// Binds to /api/estimate and /api/income-check while providing instantaneous
+// deterministic 400% FPL buffer math client-side and via WebMCP SubmitEvent.
 
 const $ = (id) => document.getElementById(id);
 const form = $("f");
 const out = $("out");
 const err = $("err");
 const go = $("go");
+
+// Verified HHS Poverty Guidelines (in whole USD)
+// PY2027 uses 2026 HHS Guidelines (91 FR 1797-1798, FR Doc. 2026-00755)
+// PY2026 uses 2025 HHS Guidelines (90 FR 5917-5918, FR Doc. 2025-01377)
+const FPL_TABLES = {
+  2027: {
+    contiguous: { base: 15960, inc: 5680, label: "48 contiguous states & DC" },
+    alaska: { base: 19950, inc: 7100, label: "Alaska" },
+    hawaii: { base: 18360, inc: 6530, label: "Hawaii" },
+  },
+  2026: {
+    contiguous: { base: 15650, inc: 5500, label: "48 contiguous states & DC" },
+    alaska: { base: 19550, inc: 6880, label: "Alaska" },
+    hawaii: { base: 17990, inc: 6330, label: "Hawaii" },
+  },
+};
+
+const ZONE_META = {
+  safe: {
+    label: "Safe Zone",
+    shortLabel: "Safe",
+    color: "#10B981",
+    cssClass: "gauge--safe",
+  },
+  caution: {
+    label: "Caution Zone",
+    shortLabel: "Caution",
+    color: "#F59E0B",
+    cssClass: "gauge--caution",
+  },
+  breach: {
+    label: "Breach Zone",
+    shortLabel: "Breach",
+    color: "#EF4444",
+    cssClass: "gauge--breach",
+  },
+};
 
 const usd = (cents, opts = {}) =>
   new Intl.NumberFormat("en-US", {
@@ -19,10 +55,138 @@ const usd = (cents, opts = {}) =>
     maximumFractionDigits: opts.cents ? 2 : 0,
   }).format(cents / 100);
 
+const usdWhole = (dollars) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(dollars);
+
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
+
+export function computeMagiBuffer({ planYear = 2027, householdSize = 2, stateGroup = "contiguous", magi = 82000 }) {
+  const yr = planYear === 2026 ? 2026 : 2027;
+  const region = Object.prototype.hasOwnProperty.call(FPL_TABLES[yr], stateGroup) ? stateGroup : "contiguous";
+  const size = Math.max(1, Math.min(20, Math.floor(Number(householdSize) || 1)));
+  const cleanMagi = Math.max(0, Number(magi) || 0);
+
+  const row = FPL_TABLES[yr][region];
+  const fpl100 = row.base + row.inc * (size - 1);
+  const fpl400Threshold = fpl100 * 4;
+  const rawBuffer = Number((fpl400Threshold - cleanMagi).toFixed(2));
+
+  let zone;
+  let rescueDollarsNeeded;
+  if (rawBuffer > 2500) {
+    zone = "safe";
+    rescueDollarsNeeded = 0;
+  } else if (rawBuffer >= 0) {
+    zone = "caution";
+    rescueDollarsNeeded = 0;
+  } else {
+    zone = "breach";
+    rescueDollarsNeeded = Number(Math.abs(rawBuffer).toFixed(2));
+  }
+
+  return {
+    householdSize: size,
+    stateGroup: region,
+    magi: cleanMagi,
+    fpl400Threshold,
+    bufferDollars: rawBuffer,
+    zone,
+    rescueDollarsNeeded,
+  };
+}
+
+function updateBufferUI(result) {
+  const gauge = $("bufferGauge");
+  if (!gauge) return;
+
+  const yr = Number($("planYear")?.value) === 2026 ? 2026 : 2027;
+  const regionLabel = FPL_TABLES[yr][result.stateGroup]?.label ?? "48 contiguous states & DC";
+  const meta = ZONE_META[result.zone];
+
+  gauge.classList.remove("gauge--safe", "gauge--caution", "gauge--breach");
+  gauge.classList.add(meta.cssClass);
+
+  $("gaugeBadge").textContent = meta.label;
+  $("gaugeThresholdLabel").textContent = `${yr} 400% FPL Cutoff: ${usdWhole(result.fpl400Threshold)}`;
+  $("gaugeCliffTick").textContent = `400% FPL Cliff (${usdWhole(result.fpl400Threshold)})`;
+  $("gaugeMaxTick").textContent = usdWhole(Math.round(result.fpl400Threshold * 1.2));
+
+  const pctOfCliff = result.fpl400Threshold > 0 ? Math.round((result.magi / result.fpl400Threshold) * 100) : 0;
+  // Bar scale maps 0..120% of cliff onto 0..100 SVG viewBox width (cliff marker sits at x=83.3)
+  const fillWidth = Math.max(2, Math.min(100, (result.magi / (result.fpl400Threshold * 1.2)) * 100));
+  const fillRect = $("gaugeFill");
+  if (fillRect) {
+    fillRect.setAttribute("width", fillWidth.toFixed(1));
+    fillRect.setAttribute("fill", meta.color);
+  }
+
+  let headline;
+  let summary;
+  let bufferDisplay;
+  if (result.zone === "safe") {
+    headline = `${usdWhole(result.bufferDollars)} below the ${yr} cliff`;
+    summary = `Your ${usdWhole(result.magi)} MAGI sits more than $2,500 below the ${usdWhole(result.fpl400Threshold)} threshold (${result.householdSize}-person household, ${regionLabel}). Pre-tax rescue needed: $0.`;
+    bufferDisplay = `+${usdWhole(result.bufferDollars)}`;
+  } else if (result.zone === "caution") {
+    headline =
+      result.bufferDollars === 0
+        ? `At the exact ${yr} cliff ($0 headroom)`
+        : `Only ${usdWhole(result.bufferDollars)} below the ${yr} cliff`;
+    summary = `Caution: Your ${usdWhole(result.magi)} MAGI is within $2,500 of the ${usdWhole(result.fpl400Threshold)} cliff (${regionLabel}). One unexpected dividend, bonus, or Roth conversion could wipe out your entire credit.`;
+    bufferDisplay = `+${usdWhole(result.bufferDollars)}`;
+  } else {
+    headline = `${usdWhole(result.rescueDollarsNeeded)} over the ${yr} cliff — $0 federal credit`;
+    summary = `Breach: Earning ${usdWhole(result.magi)} exceeds the ${usdWhole(result.fpl400Threshold)} cliff by ${usdWhole(result.rescueDollarsNeeded)}. Contribute at least ${usdWhole(result.rescueDollarsNeeded)} to a pre-tax 401(k), deductible IRA, or HSA to drop MAGI to ${usdWhole(result.fpl400Threshold)} and restore eligibility.`;
+    bufferDisplay = `-${usdWhole(result.rescueDollarsNeeded)}`;
+  }
+
+  $("gaugeHeadline").textContent = headline;
+  $("gaugeSummary").textContent = summary;
+  $("metricCliff").textContent = usdWhole(result.fpl400Threshold);
+  $("metricBuffer").textContent = bufferDisplay;
+  $("metricZone").textContent = meta.shortLabel;
+  $("metricRescue").textContent = usdWhole(result.rescueDollarsNeeded);
+
+  const meter = $("gaugeMeter");
+  if (meter) {
+    meter.setAttribute("aria-valuenow", String(Math.min(120, pctOfCliff)));
+    meter.setAttribute("aria-valuetext", `${meta.label}: ${headline}. ${summary}`);
+  }
+
+  const slider = $("magiSlider");
+  const sliderReadout = $("sliderReadout");
+  if (slider) {
+    const minVal = Math.max(0, Math.round(result.fpl400Threshold * 0.25));
+    const maxVal = Math.max(result.magi, Math.round(result.fpl400Threshold * 1.25));
+    slider.min = String(minVal);
+    slider.max = String(maxVal);
+    slider.value = String(Math.round(result.magi));
+  }
+  if (sliderReadout) {
+    sliderReadout.textContent = usdWhole(result.magi);
+  }
+}
+
+function readCurrentBuffer() {
+  return computeMagiBuffer({
+    planYear: Number($("planYear")?.value) || 2027,
+    householdSize: Number($("householdSize")?.value) || 2,
+    stateGroup: $("region")?.value || "contiguous",
+    magi: Number($("income")?.value) || 0,
+  });
+}
+
+function syncBufferFromInputs() {
+  updateBufferUI(readCurrentBuffer());
+}
 
 function notice(title, body, extra = "") {
   return `<div class="notice"><h3>${esc(title)}</h3><p>${body}</p>${extra}</div>`;
@@ -53,8 +217,11 @@ function renderUnavailable(u) {
       );
     case "plan-year-not-published":
     case "dataset-not-loaded":
-      return notice("Local premium unavailable", esc(u.message),
-        '<p><a href="https://www.healthcare.gov/marketplace-in-your-state/">Find your Marketplace</a></p>');
+      return notice(
+        "Local premium unavailable",
+        esc(u.message),
+        '<p><a href="https://www.healthcare.gov/marketplace-in-your-state/">Find your Marketplace</a></p>',
+      );
     case "unknown-zip":
       return notice("We don't recognise that ZIP code", esc(u.message));
     default:
@@ -156,20 +323,42 @@ function renderIncomeCheck(data) {
   }
   if (data.incomeStatus === "below") details.push("This is below the usual income floor. Your Marketplace can check Medicaid and any special rules that apply.");
   if (data.incomeStatus === "above") details.push("The estimated federal premium tax credit is $0 above this ceiling.");
-  return notice(`Your income is ${lead} the ${data.planYear} federal income range`,
-    `For this household, the range is ${range}, including both endpoints. ${details.join(" ")}`);
+  return notice(
+    `Your income is ${lead} the ${data.planYear} federal income range`,
+    `For this household, the range is ${range}, including both endpoints. ${details.join(" ")}`,
+  );
 }
 
 async function submit(event) {
   event?.preventDefault();
   err.textContent = "";
-  const incomeOnly = event?.submitter?.id === "check-limits";
+
+  const bufferResult = readCurrentBuffer();
+  updateBufferUI(bufferResult);
+
+  // WebMCP structured agent invocation hook (strictly non-autonomous; requires explicit submit)
+  if (event && event.agentInvoked && typeof event.respondWith === "function") {
+    event.respondWith(Promise.resolve(bufferResult));
+    return;
+  }
+
+  const submitterId = event?.submitter?.id;
+  if (submitterId === "check-buffer") {
+    return;
+  }
+
+  const incomeOnly = submitterId === "check-limits";
+  if (!incomeOnly && !$("zip").value.trim()) {
+    err.textContent = "Enter a 5-digit ZIP code for a local benchmark quote, or use Update MAGI Buffer / Check income limits above.";
+    return;
+  }
   if (incomeOnly && (!$("region").value || !$("income").value.trim() || !$("householdSize").value.trim())) {
     err.textContent = "Choose your location and enter your household size and annual income.";
     out.replaceChildren();
     $("prov").replaceChildren();
     return;
   }
+
   $("check-limits").disabled = true;
   $("prov").replaceChildren();
   go.disabled = true;
@@ -191,7 +380,10 @@ async function submit(event) {
 
   try {
     const incomeBody = {
-      planYear: body.planYear, region: $("region").value, income: body.income, householdSize: body.householdSize,
+      planYear: body.planYear,
+      region: $("region").value,
+      income: body.income,
+      householdSize: body.householdSize,
       ...($("monthlyBenchmark").value ? { monthlyBenchmark: Number($("monthlyBenchmark").value) } : {}),
     };
     const response = await fetch(incomeOnly ? "/api/income-check" : "/api/estimate", {
@@ -222,27 +414,51 @@ async function submit(event) {
   } finally {
     $("check-limits").disabled = false;
     go.disabled = false;
-    go.textContent = "Find my dropoff point";
+    go.textContent = "Estimate with ZIP benchmark";
   }
 }
 
-form.addEventListener("submit", submit);
-$("income-check").addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && !event.isComposing && event.target.matches("input")) {
-    event.preventDefault();
-    if (!$("check-limits").disabled) form.requestSubmit($("check-limits"));
+if (form) {
+  form.addEventListener("submit", submit);
+
+  for (const id of ["planYear", "region", "householdSize", "income"]) {
+    $(id)?.addEventListener("input", syncBufferFromInputs);
+    $(id)?.addEventListener("change", syncBufferFromInputs);
   }
-});
 
-// County disambiguation: re-run the estimate pinned to the chosen county.
-out.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-fips]");
-  if (!button) return;
-  $("countyFips").value = button.dataset.fips;
-  void submit();
-});
+  $("magiSlider")?.addEventListener("input", (event) => {
+    $("income").value = event.target.value;
+    syncBufferFromInputs();
+  });
 
-// A fresh ZIP invalidates any previously chosen county.
-$("zip").addEventListener("input", () => {
-  $("countyFips").value = "";
-});
+  document.querySelectorAll("[data-preset-magi]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $("planYear").value = "2027";
+      $("region").value = "contiguous";
+      $("householdSize").value = "2";
+      $("income").value = btn.getAttribute("data-preset-magi");
+      syncBufferFromInputs();
+    });
+  });
+
+  $("income-check")?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.isComposing && event.target.matches("input")) {
+      event.preventDefault();
+      if (!$("check-limits").disabled) form.requestSubmit($("check-limits"));
+    }
+  });
+
+  out?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-fips]");
+    if (!button) return;
+    $("countyFips").value = button.dataset.fips;
+    void submit();
+  });
+
+  $("zip")?.addEventListener("input", () => {
+    $("countyFips").value = "";
+  });
+
+  // Initial render
+  syncBufferFromInputs();
+}

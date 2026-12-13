@@ -1,7 +1,9 @@
 node_modules/
 dist/
+out/
+.next/
+public/_aeo_kv/
 *.log
 *.tsbuildinfo
-.next/downloads/
 
 .benchmark-refresh-*/

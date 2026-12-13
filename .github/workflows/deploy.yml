@@ -53,6 +53,11 @@ jobs:
       - run: npm run check:security-floor
       - name: Test
         run: npm test
+      - name: Build and verify public AEO mirrors
+        run: |
+          python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public --write
+          python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public
+
       - name: Verify the production build and HTTP responses before merge
         if: github.event_name == 'pull_request'
         env:
@@ -83,6 +88,11 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6500
           NEXT_TELEMETRY_DISABLED: "1"
         run: npm run check:production
+
+      - name: Build and verify public AEO mirrors
+        run: |
+          python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public --write
+          python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

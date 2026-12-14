@@ -6,9 +6,9 @@
   },
   "januaryCoverageDeadline": "2026-12-15",
   "operator": "HealthCare.gov (federal enrollment platform)",
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-14",
   "primarySource": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-  "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on November 28, 2026. A later ruling could change the dates.",
+  "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on December 14, 2026. A later ruling could change the dates.",
   "federalSep": {
     "title": "Special enrollment for certain CMS-notified consumers",
     "asOf": "2026-12-01",
@@ -17,7 +17,7 @@
   },
   "stateNote": "If your state runs its own enrollment website, its deadlines may differ. Check your state Marketplace.",
   "subsidyStatus": {
-    "asOf": "2026-11-28",
+    "asOf": "2026-12-14",
     "enhancedCreditsLapsedOn": "2025-12-31",
     "extensionEnacted": false,
     "maxFplPercent": 400,
@@ -47,7 +47,7 @@
     "districtRulingDate": "2026-06-12",
     "appealDocket": "26-1938",
     "argumentDate": "2026-10-30",
-    "appealStatus": "No decision listed in the Fourth Circuit’s public opinions as of 2026-11-28."
+    "appealStatus": "No decision listed in the Fourth Circuit’s public opinions as of 2026-12-14."
   },
   "stateSource": "https://www.healthcare.gov/marketplace-in-your-state/",
   "sources": {

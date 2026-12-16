@@ -26,7 +26,7 @@ export default function HomePage() {
           <p>{enrollment.datesSummary}</p>
           <p>{enrollment.ruleStatus}</p>
           <p><strong>{enrollment.federalSep.title}.</strong> {enrollment.federalSep.summary} <a className="underline" href={enrollment.federalSep.source}>CMS special enrollment notice</a>. Notice checked <time dateTime={enrollment.federalSep.asOf}>{checkedDate(enrollment.federalSep.asOf)}</time>.</p>
-          <p>{enrollment.stateNote} <a className="underline" href={enrollment.stateSource}>Find your Marketplace</a>.</p>
+          <p>{enrollment.stateNote} <a className="underline" href={enrollment.stateSource}>Find your Marketplace</a> · <a className="underline" href={enrollment.stateSources.california}>Covered California</a> · <a className="underline" href={enrollment.stateSources.idaho}>Your Health Idaho</a>.</p>
           <p><a className="underline" href="/index.html#income-check">Check your household’s federal income limits</a></p>
           <p><a className="underline" href={enrollment.primarySource}>HealthCare.gov deadlines</a>
             {" · "}<a className="underline" href={enrollment.sources.courtOrder}>Court order</a>

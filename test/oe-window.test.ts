@@ -69,6 +69,10 @@ describe("2027 federal open enrollment", () => {
       expect(accuracy).toContain(value);
     }
     expect(html).toContain(`href="${oe.stateSource}"`);
+    for (const url of Object.values(oe.stateSources)) {
+      expect(html).toContain(`href="${url}"`);
+      expect(accuracy).toContain(url);
+    }
     expect(oe.datesSummary).toMatch(/pay your first premium/i);
   });
 
@@ -118,8 +122,8 @@ describe("2027 federal open enrollment", () => {
   it("keeps the spine self-consistent and scheduled for re-review", () => {
     expect(oe.planYear).toBe(2027);
     expect(oe.window.starts).toBe("2026-11-01");
-    expect(oe.window.ends).toBe("2027-01-15");
-    expect(oe.januaryCoverageDeadline).toBe("2026-12-15");
+    expect(oe.window.ends).toBe("2027-01-31");
+    expect(oe.januaryCoverageDeadline).toBe("2026-12-22");
     expect(oe.ruleStatus.length).toBeGreaterThan(0);
     expect(oe.stateNote.length).toBeGreaterThan(0);
     expect(oe.nextReview > oe.asOf).toBe(true);
@@ -129,7 +133,7 @@ describe("2027 federal open enrollment", () => {
     expect(oe.ruleStatus).toContain("vacated");
     expect(oe.case.districtDocket).toBe("1:25-cv-02114");
     expect(oe.case.appealDocket).toBe("26-1938");
-    for (const date of [oe.case.districtRulingDate, oe.case.argumentDate, oe.asOf]) {
+    for (const date of [oe.case.districtRulingDate, oe.case.argumentDate, oe.case.checkedOn]) {
       expect(oe.ruleStatus).toContain(rendered(date));
     }
     for (const url of Object.values(oe.sources)) expect(accuracy).toContain(url);
@@ -172,10 +176,10 @@ describe("Accuracy register covers the rendered claims", () => {
       ["enhanced premium tax credits lapsed on 31 December 2025", oe.subsidyStatus.asOf, "Congress.gov"],
       ["400% of the federal poverty line", oe.subsidyStatus.asOf, "Rev. Proc. 2026-26"],
       [oe.datesSummary, oe.asOf, oe.primarySource],
-      [oe.ruleStatus, oe.asOf, oe.sources.courtOrder],
+      [oe.ruleStatus, oe.case.checkedOn, oe.sources.courtOrder],
       [oe.stateNote, oe.asOf, oe.stateSource],
       ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
-      ["General range of 100% through 400%", oe.asOf, "https://www.govinfo.gov/"],
+      ["General range of 100% through 400%", oe.subsidyStatus.asOf, "https://www.govinfo.gov/"],
       [oe.description, oe.asOf, oe.primarySource],
       [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source],
     ];
@@ -185,7 +189,7 @@ describe("Accuracy register covers the rendered claims", () => {
       const columns = matches[0]!.split("|").map(cell => cell.trim());
       expect(columns[4]).toBe(date);
       expect(columns[5]).toContain(source);
-      expect(columns[6]).toContain(oe.nextReview);
+      expect(columns[6]).toContain(date === oe.asOf ? oe.nextReview : "2026-12-15");
     }
   });
 

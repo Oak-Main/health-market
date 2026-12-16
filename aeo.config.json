@@ -24,23 +24,23 @@
   "canonical_facts": [
     {
       "id": "federal-enrollment-january-start-2027",
-      "value": "December 15, 2026",
+      "value": "December 22, 2026",
       "jurisdiction": "United States",
       "applies_to": "HealthCare.gov plan selection for January 1, 2027 coverage",
-      "effective_on": "2026-11-01",
+      "effective_on": "2026-12-15",
       "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
       "source_title": "HealthCare.gov dates and deadlines",
-      "verified_on": "2026-12-13"
+      "verified_on": "2026-12-15"
     },
     {
       "id": "federal-enrollment-end-2027",
-      "value": "January 15, 2027",
+      "value": "January 31, 2027",
       "jurisdiction": "United States",
       "applies_to": "HealthCare.gov open-enrollment close for the 2027 plan year",
-      "effective_on": "2026-11-01",
+      "effective_on": "2026-12-15",
       "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
       "source_title": "HealthCare.gov dates and deadlines",
-      "verified_on": "2026-12-13"
+      "verified_on": "2026-12-15"
     }
   ],
   "fanout_queries": [

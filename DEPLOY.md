@@ -2,10 +2,16 @@
 
 ## Status
 
-Cloudflare Pages serves `subsidydropoff.com` from `main`. A push to the separate
-repository default branch, `claude/aca-marketplace-subsidy-estimator-xaujqu`, matches the workflow’s `claude/aca-marketplace-subsidy-estimator-**` push trigger and creates a branch preview. Promote a reviewed revision
-to `main` to release it. The existing weekly job checks out `main`, verifies it,
-and refreshes the production data from that exact commit.
+GitHub and Cloudflare Pages both use `main`. Pull requests run verification only.
+The weekly refresh and manual production releases use the same workflow on `main`.
+
+Run `python scripts/aeo_build_linter.py --config aeo.config.json --build-dir public --write`,
+then run it again without `--write` and run `node --test scripts/test-enrollment-mirrors.mjs`.
+The Worker reads public guides and `llms.txt` from `subsidy-dropoff.pages.dev` for both
+custom hosts. Never upload the staging copy to KV. Keep the federal guide ID stable
+for content negotiation. Synchronize alternate links in `public/_headers` with new guides.
+A Pages rollback restores HTML and mirrors together. Check the public bytes with
+`node scripts/verify-published.mjs` in the matching built checkout.
 
 ## One-time setup
 
@@ -31,7 +37,7 @@ GitHub repo → **Settings → Secrets and variables → Actions → New reposit
 
 ### 3. Trigger the first deploy
 
-Push to a release branch, or run the workflow manually:
+Merge into `main`, or run the workflow manually on `main`:
 
 ```
 GitHub → Actions → "Deploy to Cloudflare Pages" → Run workflow

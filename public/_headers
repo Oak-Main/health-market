@@ -12,6 +12,15 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/open-enrollment
+  Link: <https://subsidydropoff.com/aeo/marketplace-enrollment-2027.md>; rel="alternate"; type="text/markdown", <https://subsidydropoff.com/aeo/state-enrollment-2027.md>; rel="alternate"; type="text/markdown"
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/aeo/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
 # The custom domain reuses these URLs when new CMS data is deployed.
 /data/*
   Cache-Control: public, max-age=0, must-revalidate

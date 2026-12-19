@@ -1,5 +1,7 @@
 # Build handoff — subsidydropoff.com
 
+**Release update, 2026-12-19.** GitHub and Pages now use `main`. See [DEPLOY.md](DEPLOY.md) for the current process. The branch and release details below are historical.
+
 **Written 2026-11-06.** Describes the build from its beginning through the current
 production release, plus the goals the build is answerable to.
 

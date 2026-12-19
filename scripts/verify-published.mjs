@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { releaseYears } from './etl.mjs';
+import { verifyMirrors } from './enrollment-mirrors.mjs';
 
 const canonicalOrigin = 'https://subsidydropoff.com';
 // The same checks can be run against a Pages preview or local Pages runtime.
@@ -26,7 +27,7 @@ const pages = [
   ['/terms', 'Terms of Use — Subsidy Dropoff', 'Terms of Use'],
   ['/contact', 'Contact — Subsidy Dropoff', 'Contact'],
 ];
-const deadline = Date.now() + 240_000;
+const deadline = Date.now() + 420_000;
 async function get(path, options, status = 200) {
   const remaining = deadline - Date.now();
   if (remaining <= 0) throw new Error('Publication verification timed out');
@@ -85,6 +86,7 @@ async function verifyPages() {
 }
 
 async function verify() {
+  if (origin === canonicalOrigin) await verifyMirrors(get, asset, local('aeo.config.json'));
   await verifyPages();
   assert.deepEqual(await (await get('/oe-window.json')).json(), enrollment);
   for (const year of releaseYears) {
@@ -132,4 +134,5 @@ for (let attempt = 1; ; attempt++) {
     await delay(Math.min(10_000, remaining));
   }
 }
+if (origin === canonicalOrigin) console.log('Verified llms.txt, all enrollment mirrors and aliases against this build');
 console.log(`Verified consent assets, policy routes and CSP, the 2026 and 2027 releases, and ${cases.length} Marketplace comparisons on ${origin}`);

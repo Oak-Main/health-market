@@ -74,6 +74,14 @@ describe("2027 federal open enrollment", () => {
       expect(accuracy).toContain(url);
     }
     expect(oe.datesSummary).toMatch(/pay your first premium/i);
+    expect(html).toContain(`State notices checked <time datetime="${oe.stateNoteAsOf}">${rendered(oe.stateNoteAsOf)}</time>`);
+    expect(oe.stateNoteNextReview > oe.stateNoteAsOf).toBe(true);
+    expect(oe.stateNote).toContain("phone support closed at 1 p.m. MT (noon PT)");
+    expect(oe.stateNote).toContain("online enrollment closed at 11:59 p.m. MT (10:59 p.m. PT)");
+    expect(oe.stateNote).toContain("federal December 22 date does not apply in Idaho");
+    expect(oe.stateNote).toContain("December 10 must repeat those actions by December 31 for January 1 coverage");
+    expect(oe.stateNote).toContain("not the end of open enrollment");
+    expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.illinois}");
   });
 
   it("keeps the CMS-notified federal special enrollment guidance in both renderers", () => {
@@ -177,19 +185,19 @@ describe("Accuracy register covers the rendered claims", () => {
       ["400% of the federal poverty line", oe.subsidyStatus.asOf, "Rev. Proc. 2026-26"],
       [oe.datesSummary, oe.asOf, oe.primarySource],
       [oe.ruleStatus, oe.case.checkedOn, oe.sources.courtOrder],
-      [oe.stateNote, oe.asOf, oe.stateSource],
+      [oe.stateNote, oe.stateNoteAsOf, oe.stateSource, oe.stateNoteNextReview],
       ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
       ["General range of 100% through 400%", oe.subsidyStatus.asOf, "https://www.govinfo.gov/"],
       [oe.description, oe.asOf, oe.primarySource],
       [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source],
     ];
-    for (const [claim, date, source] of records) {
+    for (const [claim, date, source, review] of records) {
       const matches = rows.filter(row => row.includes(claim));
       expect(matches).toHaveLength(1);
       const columns = matches[0]!.split("|").map(cell => cell.trim());
       expect(columns[4]).toBe(date);
       expect(columns[5]).toContain(source);
-      expect(columns[6]).toContain(date === oe.asOf ? oe.nextReview : "2026-12-15");
+      expect(columns[6]).toContain(review ?? (date === oe.asOf ? oe.nextReview : "2026-12-15"));
     }
   });
 

@@ -189,7 +189,7 @@ describe("Accuracy register covers the rendered claims", () => {
       ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
       ["General range of 100% through 400%", oe.subsidyStatus.asOf, "https://www.govinfo.gov/"],
       [oe.description, oe.asOf, oe.primarySource],
-      [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source],
+      [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source, oe.federalSep.nextReview],
     ];
     for (const [claim, date, source, review] of records) {
       const matches = rows.filter(row => row.includes(claim));

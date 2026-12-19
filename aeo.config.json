@@ -17,7 +17,35 @@
       ],
       "stale_blacklist": [
         "open enrollment ends on december 15",
-        "open enrollment closes december 15"
+        "open enrollment closes december 15",
+        "through january 15",
+        "december 15, 2026 for january 1",
+        "december 15",
+        "january 15",
+        "dec 15",
+        "jan 15",
+        "dec. 15",
+        "jan. 15"
+      ]
+    },
+    {
+      "id": "state-enrollment-2027",
+      "path": "/open-enrollment",
+      "file": "open-enrollment.html",
+      "section": "state-enrollment-dates",
+      "title": "2027 state Marketplace enrollment notices",
+      "description": "California dates, Idaho’s closed window and Illinois account updates.",
+      "fact_ids": [
+        "california-enrollment-2027",
+        "idaho-enrollment-2027",
+        "illinois-enrollment-2027"
+      ],
+      "stale_blacklist": [
+        "idaho’s extended open enrollment ends",
+        "idaho's extended open enrollment ends",
+        "enroll by december 22 in idaho",
+        "illinois open enrollment ends december 31",
+        "december 15 for january 1"
       ]
     }
   ],
@@ -28,9 +56,9 @@
       "jurisdiction": "United States",
       "applies_to": "HealthCare.gov plan selection for January 1, 2027 coverage",
       "effective_on": "2026-12-15",
-      "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-      "source_title": "HealthCare.gov dates and deadlines",
-      "verified_on": "2026-12-15"
+      "source_url": "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295",
+      "source_title": "CMS 2027 enrollment extension",
+      "verified_on": "2026-12-19"
     },
     {
       "id": "federal-enrollment-end-2027",
@@ -38,9 +66,39 @@
       "jurisdiction": "United States",
       "applies_to": "HealthCare.gov open-enrollment close for the 2027 plan year",
       "effective_on": "2026-12-15",
-      "source_url": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
-      "source_title": "HealthCare.gov dates and deadlines",
-      "verified_on": "2026-12-15"
+      "source_url": "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295",
+      "source_title": "CMS 2027 enrollment extension",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "id": "california-enrollment-2027",
+      "value": "California lists December 31 for January 1 coverage and January 31 as its enrollment close",
+      "jurisdiction": "California",
+      "applies_to": "2027 plan deadlines",
+      "effective_on": "2026-11-01",
+      "source_url": "https://www.coveredca.com/enrollment/open-enrollment",
+      "source_title": "Covered California",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "id": "idaho-enrollment-2027",
+      "value": "extended open enrollment ended December 18, 2026",
+      "jurisdiction": "Idaho",
+      "applies_to": "Idaho extended enrollment close",
+      "effective_on": "2026-12-18",
+      "source_url": "https://yourhealthidaho.org/shop-compare-enroll/",
+      "source_title": "Your Health Idaho",
+      "verified_on": "2026-12-19"
+    },
+    {
+      "id": "illinois-enrollment-2027",
+      "value": "December 10 must repeat those actions by December 31 for January 1 coverage",
+      "jurisdiction": "Illinois",
+      "applies_to": "Illinois account and application updates",
+      "effective_on": "2026-12-15",
+      "source_url": "https://getcovered.illinois.gov/latest-news/release-121520261.html",
+      "source_title": "Get Covered Illinois",
+      "verified_on": "2026-12-19"
     }
   ],
   "fanout_queries": [
@@ -51,6 +109,10 @@
     {
       "query": "When does federal Marketplace enrollment close for 2027?",
       "page_id": "marketplace-enrollment-2027"
+    },
+    {
+      "query": "Which 2027 enrollment dates apply in California, Idaho and Illinois?",
+      "page_id": "state-enrollment-2027"
     }
   ]
 }

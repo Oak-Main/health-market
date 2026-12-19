@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare Pages
 
 # Autonomous deploy. Once CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist as
-# repository secrets, every push to a release branch runs the full pipeline
+# repository secrets, every push to main runs the full pipeline
 # without human involvement: verify, pull fresh CMS data, deploy.
 #
 # The ETL runs HERE rather than being committed, because GitHub runners have the
@@ -14,7 +14,6 @@ on:
   push:
     branches:
       - main
-      - "claude/aca-marketplace-subsidy-estimator-**"
   workflow_dispatch:
   schedule:
     # Weekly refresh. CMS revises public use files in-year, and this keeps the
@@ -23,7 +22,7 @@ on:
 
 concurrency:
   group: deploy-${{ github.event_name == 'schedule' && 'refs/heads/main' || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -57,6 +56,7 @@ jobs:
         run: |
           python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public --write
           python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public
+          node --test scripts/test-enrollment-mirrors.mjs
 
       - name: Verify the production build and HTTP responses before merge
         if: github.event_name == 'pull_request'
@@ -67,7 +67,7 @@ jobs:
   deploy:
     name: Build data and deploy
     needs: verify
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       issues: write
@@ -94,12 +94,17 @@ jobs:
           python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public --write
           python3 scripts/aeo_build_linter.py --config aeo.config.json --build-dir public
 
+      - name: Ensure the release still matches main and omit the unused KV staging copy
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          mv public/_aeo_kv "$RUNNER_TEMP/aeo-staging"
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=subsidy-dropoff --branch=${{ github.event_name == 'schedule' && 'main' || github.ref_name }}
+          command: pages deploy public --project-name=subsidy-dropoff --branch=main
 
       - name: Verify the published custom domain
         if: github.ref_name == 'main' || github.event_name == 'schedule'

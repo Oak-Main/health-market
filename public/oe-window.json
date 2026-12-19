@@ -6,14 +6,15 @@
   },
   "januaryCoverageDeadline": "2026-12-22",
   "operator": "HealthCare.gov (federal enrollment platform)",
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-19",
   "primarySource": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
   "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on December 14, 2026. A later ruling could change the dates.",
   "federalSep": {
     "title": "Special enrollment for certain CMS-notified consumers",
     "asOf": "2026-12-15",
     "summary": "The federal Marketplace offers this special enrollment period from December 16, 2026 through January 31, 2027 only to eligible lawfully present noncitizens whom CMS notifies. The notice is for people whose automatic re-enrollment did not include advance payments of the premium tax credit (APTC) under the new 2027 rules and who did not update their Marketplace application by December 15, 2026. When the Marketplace confirms APTC eligibility, an application update from December 16 through December 31 can start APTC on January 1. If the Marketplace confirms APTC eligibility after a January update, APTC generally starts February 1. Those consumers can call the Marketplace Call Center at 1-800-318-2596 to request moving their APTC start date back to January 1. This separate window is described in the November 25 CMS notice; we have not verified any revised instructions for its notification and credit-restoration rules. Confirm eligibility with the Marketplace.",
-    "source": "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2"
+    "source": "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2",
+    "nextReview": "2026-12-16"
   },
   "stateNote": "If your state runs its own enrollment website, its deadlines may differ. California lists December 31 for January 1 coverage and January 31 as its enrollment close. Your Health Idaho’s extended open enrollment ended December 18, 2026: phone support closed at 1 p.m. MT (noon PT) and online enrollment closed at 11:59 p.m. MT (10:59 p.m. PT). The federal December 22 date does not apply in Idaho. Get Covered Illinois says customers who created accounts or updated their account or application on December 10 must repeat those actions by December 31 for January 1 coverage. In Illinois, December 31 is the deadline for January 1 coverage, not the end of open enrollment.",
   "subsidyStatus": {
@@ -33,13 +34,13 @@
     "basis": "IRC 36B(c)(1)(E) suspends the 400%-of-FPL cap only for taxable years beginning before 2026-01-01. IRS Rev. Proc. 2026-26 section 3.01 publishes a 2027 applicable percentage table whose final bracket ends at 400% of FPL, so the pre-ARPA schedule and the 400% cliff govern plan year 2027.",
     "congressRecord": "H.R. 1834 (House-passed 3-year extension, 230-196 on 2026-01-08) sits on the Senate calendar with no floor action; H.R. 5145 remains 'Introduced', its only action being referral to the House Committee on Ways and Means."
   },
-  "nextReview": "2026-12-16",
+  "nextReview": "2026-12-22",
   "coverageStarts": {
     "january": "2027-01-01",
     "february": "2027-02-01"
   },
   "endIsContested": true,
-  "datesSummary": "HealthCare.gov’s December 15 notice gives people enrolling for 2027 coverage until December 22, 2026 for January 1 coverage and extends open enrollment through January 31, 2027 for February 1 coverage. Pay your first premium on time for coverage to begin. The older dates in the page’s regular schedule have not yet been updated.",
+  "datesSummary": "For 2027 coverage through HealthCare.gov, enroll by December 22, 2026 for January 1 coverage or by January 31, 2027 for February 1 coverage. Pay your first premium on time for coverage to begin.",
   "case": {
     "name": "City of Columbus v. Kennedy",
     "districtDocket": "1:25-cv-02114",
@@ -57,12 +58,12 @@
     "courtOrder": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf",
     "oralArgument": "https://www.ca4.uscourts.gov/oral-argument/oral-argument-audio-files",
     "courtOpinions": "https://www.ca4.uscourts.gov/opinions/recent-opinions",
-    "cms": "https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0"
+    "cms": "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295"
   },
   "description": "HealthCare.gov announces December 22, 2026 for January 1 coverage and January 31, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.",
   "stateSources": {
     "california": "https://www.coveredca.com/enrollment/open-enrollment",
-    "idaho": "https://yourhealthidaho.org/",
+    "idaho": "https://yourhealthidaho.org/shop-compare-enroll/",
     "illinois": "https://getcovered.illinois.gov/latest-news/release-121520261.html"
   }
 }

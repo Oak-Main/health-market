@@ -1,46 +1,46 @@
 {
   "planYear": 2027,
   "ratePublished": "2026-10-28",
-  "verifiedAt": "2026-12-03",
+  "verifiedAt": "2026-12-22",
   "sourceFile": "CMS PY2027 Rate, Plan Attributes, Benefits, Service Area, QHP Landscape and Marketplace geography",
   "files": {
     "attrs": {
       "url": "https://download.cms.gov/marketplace-puf/2027/plan-attributes-puf.zip",
-      "sha256": "25bee7b3122ebf9fb49c3b4eee6fbbf65e9c099785c4e019477ab71b363bdcd9"
+      "sha256": "f4f9eeb954308a6c95063f6d0c3b18ad806b6292f7014d8fea698acac387a3ff"
     },
     "service": {
       "url": "https://download.cms.gov/marketplace-puf/2027/service-area-puf.zip",
-      "sha256": "c192a6df3c6d4993e09061e761c890b08811f357981c53db9fdb6d4d43b5ca6a"
+      "sha256": "9ec5a16b7f87652cd70d44cc7fe55f7c1df755532736683cb05e204eeb1dc686"
     },
     "rate": {
       "url": "https://download.cms.gov/marketplace-puf/2027/rate-puf.zip",
-      "sha256": "2d42866b5ceda3e2fe3bcbe731c70567744bc12f7ba49f9febb3058494eddf4d"
+      "sha256": "69225e49cf23ed6a8cc561559d78f3af1b02a10b2647df4a1142838c39d46b09"
     },
     "benefits": {
       "url": "https://download.cms.gov/marketplace-puf/2027/benefits-and-cost-sharing-puf.zip",
-      "sha256": "dbbf8a6c64e44cd6604e1f6dc23e04a0baf6f9fae8186540d73e1463db9d734c"
+      "sha256": "4af6e7a615530dbfbfdd70ad416e3e7c5c7f8dfba8ca2c3f78fc6ca7205f4b17"
     },
     "landscape": {
       "url": "https://data.healthcare.gov/datafile/py2027/individual_market_medical.zip",
-      "sha256": "89c59c5f166ae82eb35cb1fcfb0cd3c6468ee7b3a267435f409d35c644daa38e"
+      "sha256": "eca2a73b127b226deee5bd62fa251929ac6f58deddb731e28ffb217da5e1da78"
     },
     "dental": {
       "url": "https://data.healthcare.gov/datafile/py2027/individual_market_dental.zip",
-      "sha256": "484702bd40104f6bd82c63c77d41923c156523cb5e86082c0cf9d110aa1bc6bf"
+      "sha256": "892af62160a8d6edbabb7d4331bcc31d4cde06291397a89fc1bf4d61e948f4b6"
     }
   },
   "geography": {
     "county-zips": {
       "url": "https://marketplace.api.healthcare.gov/api/v1/data/county-zips?year=2027",
       "publicUrl": "https://marketplace-int.api.healthcare.gov/api/v1/data/county-zips?year=2027",
-      "canonicalSha256": "f2f5475d51beb0757e7eddfedf174f38604a6e2219943f0d03c13bd0b00c3195",
-      "observedFileSha256": "2e0415818ddf0b4f671c97801b7f1be076ecb041530f793250bde5271e7f722d"
+      "canonicalSha256": "699538ed54dd98c841d1d55764ea2a6dba67b6c5a0c04e067e597251650b4372",
+      "observedFileSha256": "b26a0bb927557a1751d927592f09f7bb9cbfc290a75dd384e8507fe12145241b"
     },
     "rate-areas": {
       "url": "https://marketplace.api.healthcare.gov/api/v1/data/rate-areas?year=2027",
       "publicUrl": "https://marketplace-int.api.healthcare.gov/api/v1/data/rate-areas?year=2027",
-      "canonicalSha256": "81639dda49b1c8d63f2c8c33b8e4d26b8c1f0baa06ddef9abdf746fd163ceb65",
-      "observedFileSha256": "2565a2c8db69e44423420deab6fd558323b4a89129b6a104715c071f067768a2"
+      "canonicalSha256": "8556711a080b52f7619d39cc93904e1c3728b8ea4d270f45f57dba4e6cfebe53",
+      "observedFileSha256": "1b5e16820ddd69a18934a6e1182154db5f74e3fae9b141994adac8d5bef0362c"
     }
   },
   "minimumCounties": 1900,
@@ -49,9 +49,9 @@
     "sourceCountyCount": 2019,
     "countiesBuilt": 2019,
     "reachableCounties": 2019,
-    "pricedZipCountyPairs": 31816,
-    "pricedZips": 21836,
-    "crosswalkZips": 40946,
-    "crosswalkPairs": 56275
+    "pricedZipCountyPairs": 32156,
+    "pricedZips": 21833,
+    "crosswalkZips": 40941,
+    "crosswalkPairs": 56792
   }
 }

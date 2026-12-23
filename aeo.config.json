@@ -34,18 +34,21 @@
       "file": "open-enrollment.html",
       "section": "state-enrollment-dates",
       "title": "2027 state Marketplace enrollment notices",
-      "description": "California dates, Idaho’s closed window and Illinois account updates.",
+      "description": "California and Georgia dates, Idaho’s closed window and Illinois account updates.",
       "fact_ids": [
         "california-enrollment-2027",
         "idaho-enrollment-2027",
-        "illinois-enrollment-2027"
+        "illinois-enrollment-2027",
+        "georgia-enrollment-2027"
       ],
       "stale_blacklist": [
         "idaho’s extended open enrollment ends",
         "idaho's extended open enrollment ends",
         "enroll by december 22 in idaho",
         "illinois open enrollment ends december 31",
-        "december 15 for january 1"
+        "december 15 for january 1",
+        "georgia open enrollment ends january 31",
+        "enroll by january 31 in georgia"
       ]
     }
   ],
@@ -78,7 +81,7 @@
       "effective_on": "2026-11-01",
       "source_url": "https://www.coveredca.com/enrollment/open-enrollment",
       "source_title": "Covered California",
-      "verified_on": "2026-12-19"
+      "verified_on": "2026-12-22"
     },
     {
       "id": "idaho-enrollment-2027",
@@ -88,7 +91,7 @@
       "effective_on": "2026-12-18",
       "source_url": "https://yourhealthidaho.org/shop-compare-enroll/",
       "source_title": "Your Health Idaho",
-      "verified_on": "2026-12-19"
+      "verified_on": "2026-12-22"
     },
     {
       "id": "illinois-enrollment-2027",
@@ -98,7 +101,17 @@
       "effective_on": "2026-12-15",
       "source_url": "https://getcovered.illinois.gov/latest-news/release-121520261.html",
       "source_title": "Get Covered Illinois",
-      "verified_on": "2026-12-19"
+      "verified_on": "2026-12-22"
+    },
+    {
+      "id": "georgia-enrollment-2027",
+      "value": "Georgia Access lists December 22 for January 1 coverage and January 15 as the end of its open enrollment",
+      "jurisdiction": "Georgia",
+      "applies_to": "2027 plan deadlines",
+      "effective_on": "2026-11-01",
+      "source_url": "https://georgiaaccess.gov/",
+      "source_title": "Georgia Access",
+      "verified_on": "2026-12-22"
     }
   ],
   "fanout_queries": [
@@ -111,7 +124,7 @@
       "page_id": "marketplace-enrollment-2027"
     },
     {
-      "query": "Which 2027 enrollment dates apply in California, Idaho and Illinois?",
+      "query": "Which 2027 enrollment dates apply in California, Georgia, Idaho and Illinois?",
       "page_id": "state-enrollment-2027"
     }
   ]

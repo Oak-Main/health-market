@@ -16,7 +16,7 @@
     "source": "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2",
     "nextReview": "2026-12-16"
   },
-  "stateNote": "If your state runs its own enrollment website, its deadlines may differ. California lists December 31 for January 1 coverage and January 31 as its enrollment close. Your Health Idaho’s extended open enrollment ended December 18, 2026: phone support closed at 1 p.m. MT (noon PT) and online enrollment closed at 11:59 p.m. MT (10:59 p.m. PT). The federal December 22 date does not apply in Idaho. Get Covered Illinois says customers who created accounts or updated their account or application on December 10 must repeat those actions by December 31 for January 1 coverage. In Illinois, December 31 is the deadline for January 1 coverage, not the end of open enrollment.",
+  "stateNote": "If your state runs its own enrollment website, its deadlines may differ. California lists December 31 for January 1 coverage and January 31 as its enrollment close. Your Health Idaho’s extended open enrollment ended December 18, 2026: phone support closed at 1 p.m. MT (noon PT) and online enrollment closed at 11:59 p.m. MT (10:59 p.m. PT). The federal December 22 date does not apply in Idaho. Get Covered Illinois says customers who created accounts or updated their account or application on December 10 must repeat those actions by December 31 for January 1 coverage. In Illinois, December 31 is the deadline for January 1 coverage, not the end of open enrollment. Georgia Access lists December 22 for January 1 coverage and January 15 as the end of its open enrollment, for coverage that starts February 1. The federal January 31 date does not apply in Georgia.",
   "subsidyStatus": {
     "asOf": "2026-12-14",
     "enhancedCreditsLapsedOn": "2025-12-31",
@@ -52,7 +52,7 @@
     "checkedOn": "2026-12-14"
   },
   "stateSource": "https://www.healthcare.gov/marketplace-in-your-state/",
-  "stateNoteAsOf": "2026-12-19",
+  "stateNoteAsOf": "2026-12-22",
   "stateNoteNextReview": "2026-12-31",
   "sources": {
     "courtOrder": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf",
@@ -64,6 +64,7 @@
   "stateSources": {
     "california": "https://www.coveredca.com/enrollment/open-enrollment",
     "idaho": "https://yourhealthidaho.org/shop-compare-enroll/",
-    "illinois": "https://getcovered.illinois.gov/latest-news/release-121520261.html"
+    "illinois": "https://getcovered.illinois.gov/latest-news/release-121520261.html",
+    "georgia": "https://georgiaaccess.gov/"
   }
 }

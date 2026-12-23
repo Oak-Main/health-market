@@ -6,7 +6,7 @@
   },
   "januaryCoverageDeadline": "2026-12-22",
   "operator": "HealthCare.gov (federal enrollment platform)",
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-23",
   "primarySource": "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
   "ruleStatus": "On June 12, 2026, the U.S. District Court for Maryland vacated the provision that would have shortened open enrollment. The Fourth Circuit heard the government’s appeal on October 30, 2026. Its public opinions list showed no decision in the case when checked on December 14, 2026. A later ruling could change the dates.",
   "federalSep": {
@@ -34,7 +34,7 @@
     "basis": "IRC 36B(c)(1)(E) suspends the 400%-of-FPL cap only for taxable years beginning before 2026-01-01. IRS Rev. Proc. 2026-26 section 3.01 publishes a 2027 applicable percentage table whose final bracket ends at 400% of FPL, so the pre-ARPA schedule and the 400% cliff govern plan year 2027.",
     "congressRecord": "H.R. 1834 (House-passed 3-year extension, 230-196 on 2026-01-08) sits on the Senate calendar with no floor action; H.R. 5145 remains 'Introduced', its only action being referral to the House Committee on Ways and Means."
   },
-  "nextReview": "2026-12-22",
+  "nextReview": "2026-12-28",
   "coverageStarts": {
     "january": "2027-01-01",
     "february": "2027-02-01"

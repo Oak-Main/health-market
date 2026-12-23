@@ -82,6 +82,9 @@ describe("2027 federal open enrollment", () => {
     expect(oe.stateNote).toContain("December 10 must repeat those actions by December 31 for January 1 coverage");
     expect(oe.stateNote).toContain("not the end of open enrollment");
     expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.illinois}");
+    expect(oe.stateNote).toContain("January 15 as the end of its open enrollment, for coverage that starts February 1");
+    expect(oe.stateNote).toContain("federal January 31 date does not apply in Georgia");
+    expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.georgia}");
   });
 
   it("keeps the CMS-notified federal special enrollment guidance in both renderers", () => {

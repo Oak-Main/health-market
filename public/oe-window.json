@@ -40,7 +40,7 @@
     "february": "2027-02-01"
   },
   "endIsContested": true,
-  "datesSummary": "For 2027 coverage through HealthCare.gov, enroll by December 22, 2026 for January 1 coverage or by January 31, 2027 for February 1 coverage. Pay your first premium on time for coverage to begin.",
+  "datesSummary": "The HealthCare.gov deadline for January 1, 2027 coverage was December 22, 2026. You can still enroll by January 31, 2027 for February 1 coverage. Pay your first premium on time for coverage to begin.",
   "case": {
     "name": "City of Columbus v. Kennedy",
     "districtDocket": "1:25-cv-02114",
@@ -60,7 +60,7 @@
     "courtOpinions": "https://www.ca4.uscourts.gov/opinions/recent-opinions",
     "cms": "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295"
   },
-  "description": "HealthCare.gov announces December 22, 2026 for January 1 coverage and January 31, 2027 for 2027 enrollment. The pending appeal could change dates. State deadlines may differ.",
+  "description": "HealthCare.gov lists January 31, 2027 as the last day to enroll in 2027 coverage, starting February 1. The pending appeal could change dates. State deadlines may differ.",
   "stateSources": {
     "california": "https://www.coveredca.com/enrollment/open-enrollment",
     "idaho": "https://yourhealthidaho.org/shop-compare-enroll/",

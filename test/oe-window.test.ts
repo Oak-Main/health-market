@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 import oe from "../public/oe-window.json";
-import { getPlanYear } from "../src/core/plan-years.js";
+import { FPL_2026, getPlanYear } from "../src/core/plan-years.js";
+import { MEDICAID_SOURCE } from "../src/data/medicaid.js";
 
 // The Open Enrollment panel is dated consumer guidance during the ACA OE
 // window, so the rendered strings, the machine-readable spine and the accuracy
@@ -184,15 +185,16 @@ describe("Accuracy register covers the rendered claims", () => {
   it("has a row per claim with a verification date and a primary source", () => {
     const rows = accuracyText.split("\n").filter(line => /^\| \d+ \|/.test(line));
     const records = [
-      ["enhanced premium tax credits lapsed on 31 December 2025", oe.subsidyStatus.asOf, "Congress.gov"],
-      ["400% of the federal poverty line", oe.subsidyStatus.asOf, "Rev. Proc. 2026-26"],
-      [oe.datesSummary, oe.asOf, oe.primarySource],
-      [oe.ruleStatus, oe.case.checkedOn, oe.sources.courtOrder],
+      ["enhanced premium tax credits lapsed on 31 December 2025", oe.subsidyStatus.asOf, "Congress.gov", oe.subsidyStatus.nextReview],
+      ["400% of the federal poverty line", oe.subsidyStatus.asOf, "Rev. Proc. 2026-26", oe.subsidyStatus.nextReview],
+      [oe.datesSummary, oe.asOf, oe.primarySource, oe.nextReview],
+      [oe.ruleStatus, oe.case.checkedOn, oe.sources.courtOrder, oe.case.nextReview],
       [oe.stateNote, oe.stateNoteAsOf, oe.stateSource, oe.stateNoteNextReview],
-      ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0]],
-      ["General range of 100% through 400%", oe.subsidyStatus.asOf, "https://www.govinfo.gov/"],
-      [oe.description, oe.asOf, oe.primarySource],
+      ["extensionEnacted", oe.subsidyStatus.asOf, oe.subsidyStatus.primarySources[0], oe.subsidyStatus.nextReview],
+      ["General range of 100% through 400%", FPL_2026.provenance.checked, "https://www.govinfo.gov/", "2027-01-20"],
+      [oe.description, oe.asOf, oe.primarySource, oe.nextReview],
       [oe.federalSep.summary, oe.federalSep.asOf, oe.federalSep.source, oe.federalSep.nextReview],
+      ["Medicaid and CHIP ranges", MEDICAID_SOURCE.checked, MEDICAID_SOURCE.adults, "2027-01-20"],
     ];
     for (const [claim, date, source, review] of records) {
       const matches = rows.filter(row => row.includes(claim));
@@ -200,7 +202,7 @@ describe("Accuracy register covers the rendered claims", () => {
       const columns = matches[0]!.split("|").map(cell => cell.trim());
       expect(columns[4]).toBe(date);
       expect(columns[5]).toContain(source);
-      expect(columns[6]).toContain(review ?? (date === oe.asOf ? oe.nextReview : "2026-12-15"));
+      expect(columns[6]).toContain(review);
     }
   });
 

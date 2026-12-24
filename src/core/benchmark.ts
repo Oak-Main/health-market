@@ -32,6 +32,7 @@ export interface BenchmarkQuote {
   readonly monthlyLcbp: Cents | null;
   readonly ratingAreaId: string;
   readonly countyFips: string;
+  readonly stateCode: string;
   readonly region: FplRegion;
   /** Identifier of the plan that is second-lowest-cost silver, for auditability. */
   readonly slcspPlanId: string | null;
@@ -52,7 +53,9 @@ export type BenchmarkUnavailableReason =
   /** State runs its own exchange and its data is not in the federal files. */
   | "state-based-exchange"
   /** The dataset has not been loaded into this deployment. */
-  | "dataset-not-loaded";
+  | "dataset-not-loaded"
+  /** Everyone may have Medicaid, CHIP or Medicare, so there is nobody to price. */
+  | "other-coverage";
 
 export interface BenchmarkUnavailable {
   readonly kind: "unavailable";
@@ -63,6 +66,8 @@ export interface BenchmarkUnavailable {
   /** For "state-based-exchange": where to send the user instead. */
   readonly exchangeUrl?: string;
   readonly exchangeName?: string;
+  /** Set when the location resolved to a federal-data state but no premium was found. */
+  readonly stateCode?: string;
 }
 
 export type BenchmarkResult = BenchmarkQuote | BenchmarkUnavailable;

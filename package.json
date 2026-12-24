@@ -23,6 +23,7 @@
     "etl:verify": "node --import tsx src/etl/verify.ts",
     "dev:engine": "tsx src/dev-server.ts",
     "check:security-floor": "node scripts/check-security-floor.mjs",
+    "check:reviews": "node scripts/check-review-dates.mjs",
     "check:marketplace": "node scripts/check-marketplace.mjs",
     "check:production": "npm run build && npm run smoke:production && npm run check:marketplace",
     "smoke:production": "node scripts/smoke-production.mjs"

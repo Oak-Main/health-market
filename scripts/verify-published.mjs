@@ -39,7 +39,9 @@ async function post(path, input, status = 200) {
   return (await get(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input) }, status)).json();
 }
 function quote(planYear, zip, countyFips, ages = [40], status = 200) {
-  return post('/api/estimate', { planYear, zip, countyFips, ages, income: 46000, householdSize: ages.length }, status);
+  return post('/api/estimate', { planYear, zip, countyFips, ages, income: 46000, householdSize: ages.length,
+    // These cases check premiums, so price everyone listed.
+    medicaidDenied: true, noFreeMedicare: true }, status);
 }
 async function verifyPages() {
   for (const { bytes, path } of [app, consent, stylesheet, versioned('contact.js')]) {
@@ -113,6 +115,14 @@ async function verify() {
   assert.equal((await quote(2027, '92101', '06073', [40], 422)).unavailable.reason, 'state-based-exchange');
   assert.equal((await quote(2026, '99501', '02020')).result.benchmark.monthlySlcsp,
     local('public/data/2026/995.json').counties['02020'].slcspRateByAge['40']);
+  const screened = (zip, countyFips, ages, income, status) =>
+    post('/api/estimate', { planYear: 2027, zip, countyFips, ages, income, householdSize: ages.length }, status);
+  const medicaid = await screened('85004', '04013', [40], 20000, 422);
+  assert.equal(medicaid.unavailable.reason, 'other-coverage');
+  assert.deepEqual(medicaid.unavailable.otherCoverage.medicaidAges, [40]);
+  assert.ok((await screened('77002', '48201', [40], 20000)).result.ptc.monthlyPtc > 0);
+  const medicare = (await screened('33101', '12086', [68, 63], 60000)).result.otherCoverage;
+  assert.deepEqual([medicare.medicareAges, medicare.pricedAges], [[68], [63]]);
   for (const [region, ceiling, credit] of [['alaska', 79800, 32037], ['hawaii', 73440, 37454]]) {
     for (const [income, status, cents] of [[ceiling, 'within', credit], [ceiling + 0.01, 'above', 0]]) {
       const d = await post('/api/income-check', { planYear: 2027, region, householdSize: 1, income, monthlyBenchmark: 1000 });

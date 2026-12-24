@@ -22,7 +22,7 @@ export default function HomePage() {
         <Hero />
         <section id="oe" className="mx-auto max-w-6xl space-y-3 px-6 py-8 text-sm">
           <h2 className="font-serif text-2xl">2027 Marketplace enrollment</h2>
-          <p>Checked <time dateTime={enrollment.asOf}>{checkedDate(enrollment.asOf)}</time>.</p>
+          <p>Federal dates checked <time dateTime={enrollment.asOf}>{checkedDate(enrollment.asOf)}</time>.</p>
           <p>{enrollment.datesSummary}</p>
           <p>{enrollment.ruleStatus}</p>
           <p><strong>{enrollment.federalSep.title}.</strong> {enrollment.federalSep.summary} <a className="underline" href={enrollment.federalSep.source}>CMS special enrollment notice</a>. Notice checked <time dateTime={enrollment.federalSep.asOf}>{checkedDate(enrollment.federalSep.asOf)}</time>.</p>

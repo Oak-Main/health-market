@@ -18,6 +18,7 @@ import { assessAffordability } from "../core/affordability";
 import { type BenchmarkProvider, isQuote } from "../core/benchmark";
 import { analyzeCliff, buildPtcCurve } from "../core/cliff";
 import { determineCsr } from "../core/csr";
+import { screenOtherCoverage } from "../core/other-coverage";
 import {
   getPlanYear,
   SUPPORTED_PLAN_YEARS,
@@ -46,6 +47,10 @@ export interface EstimateRequest {
   };
   /** Include the income/credit curve for charting. Off by default (payload size). */
   readonly includeCurve?: boolean;
+  /** The visitor says Medicaid and CHIP found them ineligible. */
+  readonly medicaidDenied?: boolean;
+  /** The visitor says people 65+ can't get premium-free Medicare Part A. */
+  readonly noFreeMedicare?: boolean;
 }
 
 export interface ValidationProblem {
@@ -160,6 +165,8 @@ export function validate(input: unknown): EstimateRequest {
     income,
     ages,
     includeCurve: Boolean(raw["includeCurve"]),
+    medicaidDenied: raw["medicaidDenied"] === true,
+    noFreeMedicare: raw["noFreeMedicare"] === true,
     ...(countyFips ? { countyFips } : {}),
     ...(employerCoverage ? { employerCoverage } : {}),
   };
@@ -191,17 +198,46 @@ export async function estimate(
   const params = getPlanYear(request.planYear);
   const asOf = new Date().toISOString();
 
-  const members: HouseholdMember[] = request.ages.map((age) => ({
-    age,
-    seeksCoverage: true,
-  }));
+  const membersFor = (ages: readonly number[]): HouseholdMember[] =>
+    ages.map((age) => ({ age, seeksCoverage: true }));
+  const benchmarkFor = (people: readonly HouseholdMember[]) =>
+    provider.getBenchmark({
+      planYear: request.planYear,
+      zip: request.zip,
+      ...(request.countyFips ? { countyFips: request.countyFips } : {}),
+      members: people,
+    });
 
-  const benchmark = await provider.getBenchmark({
-    planYear: request.planYear,
-    zip: request.zip,
-    ...(request.countyFips ? { countyFips: request.countyFips } : {}),
-    members,
-  });
+  let members = membersFor(request.ages);
+  let benchmark = await benchmarkFor(members);
+
+  // The first lookup resolves the state. People who may have Medicaid, CHIP or
+  // Medicare are then left out, and the benchmark is priced for the others.
+  const otherCoverage = benchmark.stateCode === undefined
+    ? null
+    : screenOtherCoverage({
+        stateCode: benchmark.stateCode,
+        region: regionForState(benchmark.stateCode),
+        householdSize: request.householdSize,
+        annualIncome: toCents(request.income),
+        ages: request.ages,
+        answers: {
+          medicaidDenied: request.medicaidDenied === true,
+          noFreeMedicare: request.noFreeMedicare === true,
+        },
+      });
+  if (otherCoverage && otherCoverage.pricedAges.length === 0) {
+    benchmark = {
+      kind: "unavailable",
+      reason: "other-coverage",
+      message:
+        "Everyone listed may be able to get Medicaid, CHIP or Medicare, which " +
+        "generally rules out the premium tax credit. Check that coverage first.",
+    };
+  } else if (otherCoverage && otherCoverage.pricedAges.length < request.ages.length) {
+    members = membersFor(otherCoverage.pricedAges);
+    benchmark = await benchmarkFor(members);
+  }
 
   const provenance = {
     applicablePercentageTable: params.applicablePercentageTable.provenance,
@@ -219,7 +255,7 @@ export async function estimate(
       ok: false,
       planYear: request.planYear,
       asOf,
-      unavailable: benchmark,
+      unavailable: { ...benchmark, ...(otherCoverage ? { otherCoverage } : {}) },
       provenance,
       disclaimer: DISCLAIMER,
     };
@@ -272,6 +308,7 @@ export async function estimate(
       location: {
         zip: request.zip,
         countyFips: benchmark.countyFips,
+        stateCode: benchmark.stateCode,
         ratingAreaId: benchmark.ratingAreaId,
         region: benchmark.region,
       },
@@ -285,6 +322,7 @@ export async function estimate(
       cliff,
       csr,
       affordability,
+      otherCoverage,
       ...(curve ? { curve } : {}),
     },
     provenance,
@@ -406,6 +444,8 @@ export async function handleRequest(
         income: q.get("income"),
         ages: (q.get("ages") ?? "").split(",").filter(Boolean).map(Number),
         includeCurve: q.get("includeCurve") === "true",
+        medicaidDenied: q.get("medicaidDenied") === "true",
+        noFreeMedicare: q.get("noFreeMedicare") === "true",
       };
     } else {
       return json({ ok: false, error: "method_not_allowed" }, 405);

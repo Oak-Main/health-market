@@ -14,8 +14,8 @@
  *   1. NATURAL PHASE-OUT. The required contribution (income x applicable
  *      percentage) grows with income until it exceeds the benchmark premium.
  *      For a young single filer in a cheap rating area this happens well below
- *      400% FPL. Such a household has no cliff to fall off — managing income
- *      down to 399% FPL buys them nothing.
+ *      400% FPL. Such a household has no cliff to fall off, but the credit
+ *      still grows as income falls, so a lower income is still worth more.
  *
  *   2. THE CLIFF. For older households, larger families, and expensive rating
  *      areas, the benchmark premium is high enough that a substantial credit
@@ -156,9 +156,9 @@ export function analyzeCliff(
       detail:
         `Your required contribution passes your benchmark premium of ` +
         `${centsToUsd(annualBenchmarkPremium)} at ${centsToUsd(naturalPhaseOutIncome)} — ` +
-        `below the ${centsToUsd(cliffIncome)} cliff. Your credit tapers to zero ` +
-        `on its own, so there is no cliff for you to fall off and no benefit to ` +
-        `holding income under 400% of the poverty line.`,
+        `below the ${centsToUsd(cliffIncome)} limit. The credit shrinks gradually to ` +
+        `zero as income rises to that point, and grows as income falls below it. ` +
+        `There is no sudden loss at 400% of the poverty line.`,
       citation: "IRC §36B(b)(2)",
     });
   } else {

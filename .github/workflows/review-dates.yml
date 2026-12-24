@@ -1,0 +1,60 @@
+name: Accuracy review dates
+
+# Opens one issue when a claim in ACCURACY.md passes its next review date.
+# Kept apart from the deploy workflow so a late recheck never blocks the
+# weekly premium refresh.
+
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Test date (YYYY-MM-DD). Reports in the log without opening an issue."
+        required: false
+
+concurrency:
+  group: review-dates
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check review dates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the register and report overdue rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_DATE: ${{ inputs.today }}
+          TITLE: "Accuracy review overdue"
+        run: |
+          if [ -n "$TEST_DATE" ]; then
+            node scripts/check-review-dates.mjs --today "$TEST_DATE"
+            exit
+          fi
+          if node scripts/check-review-dates.mjs > "$RUNNER_TEMP/report.md"; then
+            cat "$RUNNER_TEMP/report.md"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/report.md"
+          {
+            echo "These claims in ACCURACY.md are past their review date. Reread each source, then follow the recheck procedure in that file."
+            echo
+            cat "$RUNNER_TEMP/report.md"
+          } > "$RUNNER_TEMP/body.md"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+          fi

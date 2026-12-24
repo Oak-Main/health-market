@@ -236,18 +236,18 @@ export class StaticBenchmarkProvider implements BenchmarkProvider {
     if (shard.market) {
       const group = shard.market.locations[zip]?.[fips];
       if (group === undefined) return {
-        kind: "unavailable", reason: "dataset-not-loaded",
+        kind: "unavailable", reason: "dataset-not-loaded", stateCode: geography.stateCode,
         message: `A verified ${request.planYear} benchmark is unavailable for ZIP ${zip} in ${geography.countyName}. Use the income check or your Marketplace benchmark.`,
       };
       const childAges = request.members.filter(m => m.seeksCoverage && m.age < 19).map(m => m.age).sort((a, b) => b - a);
       const benchmark = marketBenchmark(shard.market, group, rated.map(m => m.age), childAges);
       if (!benchmark) return {
-        kind: "unavailable", reason: "dataset-not-loaded",
+        kind: "unavailable", reason: "dataset-not-loaded", stateCode: geography.stateCode,
         message: "This household needs a verified pediatric dental premium for its local silver benchmark. Use the income check or enter the benchmark from your Marketplace.",
       };
       return {
         kind: "quote", planYear: shard.planYear, monthlySlcsp: benchmark.plan.monthly, monthlyLcbp: null,
-        ratingAreaId: benchmark.ratingAreaId, countyFips: fips, region: regionForState(geography.stateCode),
+        ratingAreaId: benchmark.ratingAreaId, countyFips: fips, stateCode: geography.stateCode, region: regionForState(geography.stateCode),
         slcspPlanId: benchmark.plan.id, sourceFile: shard.sourceFile, sourcePublished: shard.sourcePublished, generated: shard.generated,
       };
     }
@@ -290,6 +290,7 @@ export class StaticBenchmarkProvider implements BenchmarkProvider {
       monthlyLcbp,
       ratingAreaId: county.ratingAreaId,
       countyFips: county.countyFips,
+      stateCode: county.stateCode,
       region: regionForState(county.stateCode),
       slcspPlanId: county.slcspPlanId,
       sourceFile: shard.sourceFile,

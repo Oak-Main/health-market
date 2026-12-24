@@ -110,6 +110,7 @@ export interface Unavailable {
     | "unknown-zip"
     | "state-based-exchange"
     | "dataset-not-loaded"
+    | "other-coverage"
   message: string
   candidateCounties?: { fips: string; name: string; state: string }[]
   exchangeUrl?: string

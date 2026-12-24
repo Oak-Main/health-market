@@ -56,12 +56,11 @@ import type {
  * Verification stamps, one per source.
  *
  * A stamp moves only when the source was actually re-read from its primary
- * document on that date. The November 5 pass rechecked both HHS notices and
- * the IRS 2027 schedule. The 2026 IRS schedule retains its earlier stamp.
+ * document on that date. The December 24 pass reread both HHS notices and the
+ * IRS 2027 schedule. The 2026 IRS schedule retains its earlier stamp.
  */
 const CHECKED_2026_07_27 = "2026-07-27";
-const CHECKED_2026_11_05 = "2026-11-05";
-const CHECKED_2026_12_14 = "2026-12-14";
+const CHECKED_2026_12_24 = "2026-12-24";
 
 // ---------------------------------------------------------------------------
 // HHS poverty guidelines
@@ -88,7 +87,7 @@ const FPL_2025: PovertyGuidelines = {
     source: "HHS 2025 poverty guidelines, 90 FR 5917–5918",
     url: "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm",
     published: "2025-01-17",
-    checked: CHECKED_2026_11_05,
+    checked: CHECKED_2026_12_24,
     status: "primary-verified",
     note: "The three regional guideline tables apply to plan year 2026.",
   },
@@ -135,7 +134,7 @@ const FPL_2026: PovertyGuidelines = {
     source: "HHS Poverty Guidelines (2026), 91 FR 1797-1798",
     url: "https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines",
     published: "2026-01-15",
-    checked: CHECKED_2026_12_14,
+    checked: CHECKED_2026_12_24,
     status: "primary-verified",
     note:
       "Published 2026-01-15, effective 2026-01-13. Transcribed from the " +
@@ -199,7 +198,7 @@ const APT_2027: ApplicablePercentageTable = {
     source: "IRS Rev. Proc. 2026-26",
     url: "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
     published: "2026-07-21",
-    checked: CHECKED_2026_12_14,
+    checked: CHECKED_2026_12_24,
     status: "primary-verified",
     note:
       "Read from the primary PDF (Rev. Proc. 2026-26, 2026-07-21) on " +

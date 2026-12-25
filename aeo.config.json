@@ -75,7 +75,7 @@
     },
     {
       "id": "california-enrollment-2027",
-      "value": "California lists December 31 for January 1 coverage and January 31 as its enrollment close",
+      "value": "California lists December 31, 2026 for January 1, 2027 coverage and January 31, 2027 as its enrollment close",
       "jurisdiction": "California",
       "applies_to": "2027 plan deadlines",
       "effective_on": "2026-11-01",
@@ -95,7 +95,7 @@
     },
     {
       "id": "illinois-enrollment-2027",
-      "value": "December 10 must repeat those actions by December 31 for January 1 coverage",
+      "value": "December 10 must repeat those actions by December 31, 2026 for January 1, 2027 coverage",
       "jurisdiction": "Illinois",
       "applies_to": "Illinois account and application updates",
       "effective_on": "2026-12-15",
@@ -105,7 +105,7 @@
     },
     {
       "id": "georgia-enrollment-2027",
-      "value": "Georgia Access lists December 22 for January 1 coverage and January 15 as the end of its open enrollment",
+      "value": "Georgia Access lists December 22, 2026 for January 1, 2027 coverage and January 15, 2027 as the end of its open enrollment",
       "jurisdiction": "Georgia",
       "applies_to": "2027 plan deadlines",
       "effective_on": "2026-11-01",

@@ -80,7 +80,7 @@ describe("2027 federal open enrollment", () => {
     expect(oe.stateNote).toContain("phone support closed at 1 p.m. MT (noon PT)");
     expect(oe.stateNote).toContain("online enrollment closed at 11:59 p.m. MT (10:59 p.m. PT)");
     expect(oe.stateNote).toContain("federal December 22 date does not apply in Idaho");
-    expect(oe.stateNote).toContain("December 10 must repeat those actions by December 31 for January 1 coverage");
+    expect(oe.stateNote).toContain("December 10 must repeat those actions by December 31, 2026 for January 1, 2027 coverage");
     expect(oe.stateNote).toContain("not the end of open enrollment");
     expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.illinois}");
     expect(oe.stateNote).toContain("January 15 as the end of its open enrollment, for coverage that starts February 1");
@@ -101,7 +101,7 @@ describe("2027 federal open enrollment", () => {
     expect(summary).toContain("only to eligible lawfully present noncitizens whom CMS notifies");
     expect(summary).toContain("automatic re-enrollment did not include advance payments of the premium tax credit");
     expect(summary).toContain("did not update their Marketplace application by December 15, 2026");
-    expect(summary).toContain("December 16 through December 31 can start APTC on January 1");
+    expect(summary).toContain("December 16 through December 31, 2026 can start APTC on January 1");
     expect(summary).toContain("after a January update, APTC generally starts February 1");
     expect(summary).toContain("call the Marketplace Call Center at 1-800-318-2596 to request moving their APTC start date back to January 1");
     expect(source).toBe("https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2");

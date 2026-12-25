@@ -1,0 +1,53 @@
+# Temporary: compares the republished CMS files with the live 2027 data. Removed before merge.
+name: Compare republished CMS files
+on:
+  push:
+    branches: [claude/project-thread-jpo7ia]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cat > /tmp/c.py <<'P'
+          import sys, json, hashlib, pathlib, urllib.request, concurrent.futures as cf
+          sys.path.insert(0, 'src/etl/py2027')
+          import build as b
+          d = pathlib.Path('/tmp/in'); d.mkdir()
+          for k, s in b.RELEASE['files'].items():
+              b.download(s['url'], d / (k + '.zip'))
+              h = hashlib.sha256((d / (k + '.zip')).read_bytes()).hexdigest()
+              m = urllib.request.urlopen(urllib.request.Request(s['url'], method='HEAD')).headers.get('Last-Modified')
+              print(k, 'SAME' if h == s['sha256'] else 'CHANGED', h, m, flush=True)
+          for k, s in b.RELEASE['geography'].items():
+              b.download(s['publicUrl'], d / (k + '.json'))
+          b.build(d, pathlib.Path('/tmp/out'))
+          base = 'https://subsidydropoff.com/data/2027/'
+          def live(p):
+              r = urllib.request.Request(base + p + '.json', headers={'User-Agent': 'Mozilla/5.0'})
+              return json.load(urllib.request.urlopen(r, timeout=60))
+          new = json.loads(pathlib.Path('/tmp/out/2027/index.json').read_text()); old = live('index')
+          print('index differences', {k: (old.get(k), new.get(k)) for k in set(old) | set(new) if old.get(k) != new.get(k)})
+          names = sorted(set(old['prefixes']) | set(new['prefixes']))
+          def cmp(p):
+              n = pathlib.Path(f'/tmp/out/2027/{p}.json')
+              return p, n.exists() and json.loads(n.read_text()) == live(p)
+          with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(cmp, names))
+          bad = [p for p, ok in res if not ok]
+          print('shards', len(res), 'identical', len(res) - len(bad), 'different', bad[:50])
+          for p in bad[:2]:
+              n = json.loads(pathlib.Path(f'/tmp/out/2027/{p}.json').read_text()); o = live(p)
+              for k in o:
+                  if o[k] != n.get(k):
+                      print(p, k, json.dumps(o[k])[:700], '=>', json.dumps(n.get(k))[:700])
+                      if isinstance(o[k], dict):
+                          x = [q for q in o[k] if o[k][q] != n[k].get(q)][:2]
+                          for q in x: print('  ', q, json.dumps(o[k][q])[:900], '=>', json.dumps(n[k].get(q))[:900])
+                      break
+          P
+          python3 /tmp/c.py

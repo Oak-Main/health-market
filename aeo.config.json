@@ -34,12 +34,14 @@
       "file": "open-enrollment.html",
       "section": "state-enrollment-dates",
       "title": "2027 state Marketplace enrollment notices",
-      "description": "California and Georgia dates, Idaho’s closed window and Illinois account updates.",
+      "description": "California, Illinois, Nevada, Georgia and Idaho Marketplace deadline notices.",
       "fact_ids": [
         "california-enrollment-2027",
         "idaho-enrollment-2027",
         "illinois-enrollment-2027",
-        "georgia-enrollment-2027"
+        "georgia-enrollment-2027",
+        "illinois-enrollment-close-2027",
+        "nevada-enrollment-2027"
       ],
       "stale_blacklist": [
         "idaho’s extended open enrollment ends",
@@ -48,7 +50,9 @@
         "illinois open enrollment ends december 31",
         "december 15 for january 1",
         "georgia open enrollment ends january 31",
-        "enroll by january 31 in georgia"
+        "enroll by january 31 in georgia",
+        "nevada open enrollment ends december 31",
+        "nevada open enrollment ends january 15"
       ]
     }
   ],
@@ -81,7 +85,7 @@
       "effective_on": "2026-11-01",
       "source_url": "https://www.coveredca.com/enrollment/open-enrollment",
       "source_title": "Covered California",
-      "verified_on": "2026-12-22"
+      "verified_on": "2026-12-29"
     },
     {
       "id": "idaho-enrollment-2027",
@@ -91,7 +95,7 @@
       "effective_on": "2026-12-18",
       "source_url": "https://yourhealthidaho.org/shop-compare-enroll/",
       "source_title": "Your Health Idaho",
-      "verified_on": "2026-12-22"
+      "verified_on": "2026-12-29"
     },
     {
       "id": "illinois-enrollment-2027",
@@ -101,7 +105,7 @@
       "effective_on": "2026-12-15",
       "source_url": "https://getcovered.illinois.gov/latest-news/release-121520261.html",
       "source_title": "Get Covered Illinois",
-      "verified_on": "2026-12-22"
+      "verified_on": "2026-12-29"
     },
     {
       "id": "georgia-enrollment-2027",
@@ -111,7 +115,27 @@
       "effective_on": "2026-11-01",
       "source_url": "https://georgiaaccess.gov/",
       "source_title": "Georgia Access",
-      "verified_on": "2026-12-22"
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "illinois-enrollment-close-2027",
+      "value": "Illinois open enrollment closes January 15, 2027 for coverage beginning February 1, 2027",
+      "jurisdiction": "Illinois",
+      "applies_to": "2027 state Marketplace enrollment close",
+      "effective_on": "2026-12-11",
+      "source_url": "https://getcovered.illinois.gov/get-started/open-enrollment.html",
+      "source_title": "Get Covered Illinois open enrollment",
+      "verified_on": "2026-12-29"
+    },
+    {
+      "id": "nevada-enrollment-2027",
+      "value": "Nevada Health Link has a December 31, 2026 deadline for enrollment or plan changes for January 1, 2027 coverage; Nevada’s open enrollment closes January 31, 2027",
+      "jurisdiction": "Nevada",
+      "applies_to": "2027 state Marketplace enrollment deadlines",
+      "effective_on": "2026-12-14",
+      "source_url": "https://www.gov.nv.gov/press-releases/nevada-health-link-back-online--deadline-for-open-enrollment-period-extended/",
+      "source_title": "Nevada Health Authority enrollment extension",
+      "verified_on": "2026-12-29"
     }
   ],
   "fanout_queries": [
@@ -124,7 +148,7 @@
       "page_id": "marketplace-enrollment-2027"
     },
     {
-      "query": "Which 2027 enrollment dates apply in California, Georgia, Idaho and Illinois?",
+      "query": "Which 2027 enrollment dates apply in California, Georgia, Idaho, Illinois and Nevada?",
       "page_id": "state-enrollment-2027"
     }
   ]

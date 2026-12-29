@@ -83,6 +83,10 @@ describe("2027 federal open enrollment", () => {
     expect(oe.stateNote).toContain("December 10 must repeat those actions by December 31, 2026 for January 1, 2027 coverage");
     expect(oe.stateNote).toContain("not the end of open enrollment");
     expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.illinois}");
+    expect(oe.stateNote).toContain("Illinois open enrollment closes January 15, 2027 for coverage beginning February 1, 2027");
+    expect(oe.stateNote).toContain("Nevada Health Link has a December 31, 2026 deadline for enrollment or plan changes for January 1, 2027 coverage; Nevada’s open enrollment closes January 31, 2027");
+    expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.illinoisEnrollment}");
+    expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.nevada}");
     expect(oe.stateNote).toContain("January 15, 2027 as the end of its open enrollment, for coverage that starts February 1");
     expect(oe.stateNote).toContain("federal January 31 date does not apply in Georgia");
     expect(read("app/page.tsx")).toContain("href={enrollment.stateSources.georgia}");

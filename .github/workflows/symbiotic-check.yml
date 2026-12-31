@@ -1,0 +1,36 @@
+name: Symbiotic AEO + GEO Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  aeo-geo-lint:
+    name: Symbiotic AEO + GEO Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Capture PR diff
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1 || true
+          git diff "origin/${{ github.base_ref }}...HEAD" > /tmp/caller-pr.diff || git diff HEAD~1..HEAD > /tmp/caller-pr.diff
+      - name: Run Symbiotic AEO + GEO Linter
+        run: |
+          node scripts/aeo-geo-lint.mjs \
+            --workspace-dir . \
+            --dist-dir public \
+            --domain-id dom_subsidydropoff \
+            --canonical-origin https://subsidydropoff.com \
+            --vertical CALCULATOR_UTILITY \
+            --layout-lock-status STANDARD \
+            --diff-file /tmp/caller-pr.diff \
+            --report-out /tmp/aeo-geo-lint-report.json

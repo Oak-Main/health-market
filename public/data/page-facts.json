@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "domain_id": "dom_subsidydropoff",
+  "canonical_origin": "https://subsidydropoff.com",
+  "indexnow_key": "d390aee0a606d453b3585684871efd3e",
+  "generated_at_utc": "2026-12-31T06:51:01Z",
+  "pages": [
+    {
+      "page_url": "https://subsidydropoff.com/",
+      "route": "/",
+      "title": "Subsidy Dropoff — find the income where your ACA subsidy disappears",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-15",
+      "answer_lead": "See how your income, household size and location affect your health coverage subsidy, and how much room you have before the cutoff.",
+      "citations": [
+        "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+        "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+        "https://www.healthcare.gov/find-local-help/",
+        "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295",
+        "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2",
+        "https://www.healthcare.gov/marketplace-in-your-state/",
+        "https://www.coveredca.com/enrollment/open-enrollment",
+        "https://yourhealthidaho.org/shop-compare-enroll/",
+        "https://getcovered.illinois.gov/latest-news/release-121520261.html",
+        "https://getcovered.illinois.gov/get-started/open-enrollment.html",
+        "https://www.gov.nv.gov/press-releases/nevada-health-link-back-online--deadline-for-open-enrollment-period-extended/",
+        "https://georgiaaccess.gov/",
+        "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf",
+        "https://www.ca4.uscourts.gov/oral-argument/oral-argument-audio-files",
+        "https://www.healthcare.gov",
+        "https://policies.google.com/privacy",
+        "https://tools.google.com/dlpage/gaoptout"
+      ],
+      "substantive_body_sha256": "6071d580b2fee83e6e014bb35179f00ce47c507657aeea75201a5613de3e7dc3",
+      "jsonld_graph_sha256": "62ff4fa84b2840bea4caab102ddfa356281f9c6147298ff29126b9a180d039e0"
+    },
+    {
+      "page_url": "https://subsidydropoff.com/open-enrollment",
+      "route": "/open-enrollment",
+      "title": "Open enrollment — Subsidy Dropoff",
+      "vertical": "CALCULATOR_UTILITY",
+      "date_modified_utc": "2026-12-15",
+      "answer_lead": "The HealthCare.gov deadline for January 1, 2027 coverage was December 22, 2026. You can still enroll by January 31, 2027 for February 1 coverage. Pay your first premium on time for coverage to begin. HealthCare.gov deadlines · CMS extension notice .",
+      "citations": [
+        "https://www.irs.gov/pub/irs-drop/rp-26-26.pdf",
+        "https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+        "https://www.healthcare.gov/",
+        "https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295",
+        "https://www.cms.gov/files/document/special-enrollment-period-certain-lawfully-present-noncitizens.pdf#page=2",
+        "https://www.healthcare.gov/marketplace-in-your-state/",
+        "https://www.coveredca.com/enrollment/open-enrollment",
+        "https://yourhealthidaho.org/shop-compare-enroll/",
+        "https://getcovered.illinois.gov/latest-news/release-121520261.html",
+        "https://getcovered.illinois.gov/get-started/open-enrollment.html",
+        "https://www.gov.nv.gov/press-releases/nevada-health-link-back-online--deadline-for-open-enrollment-period-extended/",
+        "https://georgiaaccess.gov/",
+        "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2025/07/City-of-Columbus_2026.06.12_ORDER.pdf",
+        "https://www.ca4.uscourts.gov/oral-argument/oral-argument-audio-files",
+        "https://www.healthcare.gov"
+      ],
+      "substantive_body_sha256": "5f76ca7c2ce7aadbae568f3fdd6bb286e83ceb5e40d44328f2f7ec331f644e4d",
+      "jsonld_graph_sha256": "d53190357c8e04f49a279c2fdc694664f678af4ab47c05d8a4a216ff00485438"
+    }
+  ]
+}

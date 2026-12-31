@@ -26,7 +26,9 @@
     "check:reviews": "node scripts/check-review-dates.mjs",
     "check:marketplace": "node scripts/check-marketplace.mjs",
     "check:production": "npm run build && npm run smoke:production && npm run check:marketplace",
-    "smoke:production": "node scripts/smoke-production.mjs"
+    "smoke:production": "node scripts/smoke-production.mjs",
+    "symbiotic:build": "node scripts/build-symbiotic-geo.mjs --dist-dir public --domain-id dom_subsidydropoff --canonical-origin https://subsidydropoff.com --brand-name \"Subsidy Dropoff\" --vertical CALCULATOR_UTILITY --indexnow-key d390aee0a606d453b3585684871efd3e --citation https://www.irs.gov/pub/irs-drop/rp-26-26.pdf --citation https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+    "symbiotic:lint": "node scripts/aeo-geo-lint.mjs --workspace-dir . --dist-dir public --domain-id dom_subsidydropoff --canonical-origin https://subsidydropoff.com --vertical CALCULATOR_UTILITY --layout-lock-status STANDARD"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

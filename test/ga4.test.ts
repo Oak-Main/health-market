@@ -21,7 +21,10 @@ describe("consent asset under the served CSP", () => {
       '<script src="' + assetPath("ga4.js") + '" defer>',
     ]);
     expect(html).toContain('<link rel="stylesheet" href="' + assetPath("styles.css") + '">');
-    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)|\son[a-z]+=["']|\sstyle=["']/i);
+    expect(html).not.toMatch(/<script(?![^>]*\b(?:src=|type=["']application\/ld\+json["']))|\son[a-z]+=["']|\sstyle=["']/i);
+    for (const [, jsonLd] of html.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)) {
+      expect(() => JSON.parse(jsonLd)).not.toThrow();
+    }
     expect(html).not.toMatch(/googletagmanager\.com|static\.cloudflareinsights\.com/);
   });
 
